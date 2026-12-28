@@ -57,16 +57,16 @@
       background: linear-gradient(180deg, #e3f1e9, var(--bg));
     }
     .auth-card {
-      width: 100%; max-width: 400px; background: var(--surface);
+      width: 100%; max-width: 420px; background: var(--surface);
       border: 1px solid var(--border); border-radius: 22px; padding: 26px 22px;
       box-shadow: var(--shadow); text-align: center;
     }
+    .portal-3-btns { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
     .field { text-align: left; margin-bottom: 10px; }
     .field label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select, .field textarea {
       width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid #cbd5e1; font-size: 0.9rem; font-family: inherit;
-      background: #fff;
+      border: 1px solid #cbd5e1; font-size: 0.9rem; font-family: inherit; background: #fff;
     }
     .error-box {
       background: #fde8e8; color: var(--danger); font-size: 0.82rem;
@@ -79,7 +79,6 @@
       color: #fff; border-bottom: 3px solid var(--gold);
       padding: 10px 12px; display: flex; flex-wrap: wrap;
       align-items: center; justify-content: space-between; gap: 8px;
-      box-shadow: 0 6px 18px rgba(9, 53, 34, 0.18);
     }
     .brand { display: flex; align-items: center; gap: 8px; }
     .brand-mark {
@@ -93,19 +92,25 @@
     }
 
     .btn {
-      border: none; border-radius: 10px; padding: 6px 10px;
-      font-size: 0.75rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
+      border: none; border-radius: 10px; padding: 7px 11px;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-primary { background: var(--green); color: #fff; }
     .btn-gold { background: var(--gold); color: #fff; }
     .btn-outline { background: #fff; color: var(--green); border: 1px solid var(--green); }
     .btn-soft { background: #eef3f0; color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-full { width: 100%; justify-content: center; padding: 12px; font-size: 0.94rem; }
+    .btn-full { width: 100%; padding: 12px; font-size: 0.94rem; }
+
+    .action-strip {
+      max-width: 1420px; margin: 8px auto 0; padding: 0 10px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .action-strip .btn { padding: 10px 8px; font-size: 0.82rem; border-radius: 12px; }
 
     .stats-strip {
-      max-width: 1380px; margin: 8px auto 0; padding: 0 10px;
+      max-width: 1420px; margin: 8px auto 0; padding: 0 10px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
     }
     @media (max-width: 600px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
@@ -116,7 +121,7 @@
     .stat-val { font-size: 1.05rem; font-weight: 900; color: var(--green-dark); }
     .stat-lbl { font-size: 0.62rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
 
-    .toolbar-wrap { max-width: 1380px; margin: 8px auto 0; padding: 0 10px; }
+    .toolbar-wrap { max-width: 1420px; margin: 8px auto 0; padding: 0 10px; }
     .toolbar {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       padding: 7px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
@@ -126,111 +131,96 @@
       border: 1px solid var(--border); background: #f8fbf9; font-size: 0.84rem;
     }
 
-    /* Full-screen Tree Mode on mobile/desktop when Tree tab is active */
-    body.tree-fullscreen header,
-    body.tree-fullscreen .stats-strip,
-    body.tree-fullscreen .toolbar-wrap {
-      display: none;
+    /* Full-screen Add Member screen */
+    .full-screen-form {
+      position: fixed; inset: 0; z-index: 150;
+      background: var(--bg); overflow-y: auto; padding: 14px;
     }
+    .form-screen-card {
+      max-width: 640px; margin: 0 auto; background: #fff;
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+
+    /* Full-screen Tree Mode */
+    body.tree-fullscreen header,
+    body.tree-fullscreen .action-strip,
+    body.tree-fullscreen .stats-strip,
+    body.tree-fullscreen .toolbar-wrap { display: none; }
     body.tree-fullscreen .tree-shell {
-      position: fixed;
-      inset: 0;
-      max-width: none;
-      margin: 0;
-      padding: 0;
-      z-index: 70;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
+      position: fixed; inset: 0; max-width: none; margin: 0; padding: 0;
+      z-index: 70; background: var(--surface); display: flex; flex-direction: column;
     }
     .tree-hud {
-      display: none;
-      position: sticky;
-      top: 0;
-      z-index: 80;
-      background: rgba(9, 53, 34, 0.96);
-      color: #fff;
-      border-bottom: 2px solid var(--gold);
-      padding: 7px 9px;
-      gap: 5px;
-      flex-wrap: wrap;
-      align-items: center;
+      display: none; position: sticky; top: 0; z-index: 80;
+      background: rgba(9, 53, 34, 0.96); color: #fff;
+      border-bottom: 2px solid var(--gold); padding: 7px 9px;
+      gap: 5px; flex-wrap: wrap; align-items: center;
     }
     body.tree-fullscreen .tree-hud { display: flex; }
 
-    .tree-shell { max-width: 1380px; margin: 10px auto 80px; padding: 0 10px; }
+    .tree-shell { max-width: 1420px; margin: 10px auto 80px; padding: 0 10px; }
     .tree-stage {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      overflow: auto;
-      flex: 1;
-      height: 78dvh;
-      min-height: 540px;
-      position: relative;
-      touch-action: none; /* Two-finger pinch zoom inside tree only */
-      padding: 20px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 18px; overflow: auto; flex: 1;
+      height: 78dvh; min-height: 540px; position: relative;
+      touch-action: none; padding: 22px;
     }
-    body.tree-fullscreen .tree-stage {
-      border: none;
-      border-radius: 0;
-      height: auto;
-      min-height: 0;
-    }
+    body.tree-fullscreen .tree-stage { border: none; border-radius: 0; height: auto; min-height: 0; }
     .tree-canvas { display: inline-block; min-width: 100%; }
     .tree-zoom { transform-origin: top center; display: inline-flex; justify-content: center; min-width: 100%; }
 
     .tree, .tree ul {
       display: flex; justify-content: center; list-style: none;
-      padding-top: 22px; position: relative;
+      padding-top: 24px; position: relative;
     }
     .tree li {
       display: flex; flex-direction: column; align-items: center;
-      padding: 22px 10px 0; position: relative;
+      padding: 24px 12px 0; position: relative;
     }
     .tree li::before, .tree li::after {
       content: ""; position: absolute; top: 0; right: 50%;
-      width: 50%; height: 22px; border-top: 2px solid var(--gold);
+      width: 50%; height: 24px; border-top: 2.5px solid var(--branch-color, var(--gold));
     }
-    .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--gold); }
+    .tree li::after { right: auto; left: 50%; border-left: 2.5px solid var(--branch-color, var(--gold)); }
     .tree li:only-child::before, .tree li:only-child::after { display: none; }
     .tree li:only-child { padding-top: 0; }
     .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
-    .tree li:last-child::before { border-right: 2px solid var(--gold); border-radius: 0 8px 0 0; }
-    .tree li:first-child::after { border-radius: 8px 0 0 0; }
+    .tree li:last-child::before { border-right: 2.5px solid var(--branch-color, var(--gold)); border-radius: 0 10px 0 0; }
+    .tree li:first-child::after { border-radius: 10px 0 0 0; }
     .tree ul::before {
       content: ""; position: absolute; top: 0; left: 50%;
-      border-left: 2px solid var(--gold); width: 0; height: 22px;
+      border-left: 2.5px solid var(--branch-color, var(--gold)); width: 0; height: 24px;
     }
 
     .node-card {
-      width: 176px; background: #fff;
-      border: 1.5px solid var(--border); border-top: 4px solid var(--gold);
-      border-radius: 16px; padding: 12px 10px; text-align: center;
-      box-shadow: 0 6px 16px rgba(9, 53, 34, 0.08); cursor: pointer;
+      width: 192px;
+      background: var(--branch-bg, #ffffff);
+      border: 2px solid var(--branch-color, var(--gold));
+      border-top: 5px solid var(--branch-color, var(--gold));
+      border-radius: 18px; padding: 13px 10px; text-align: center;
+      box-shadow: 0 8px 20px rgba(9, 53, 34, 0.1); cursor: pointer;
     }
     .node-card.root {
-      width: 204px; background: linear-gradient(180deg, var(--green-dark), var(--green));
+      width: 218px;
+      background: linear-gradient(180deg, var(--green-dark), var(--green));
       color: #fff; border-color: #f0d58c;
     }
-    .node-card.female { border-top-color: #db2777; background: #fff9fc; }
     .avatar {
-      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
-      border: 2.5px solid var(--gold); margin: 0 auto 7px; display: block;
-      background: var(--green-soft);
+      width: 70px; height: 70px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--branch-color, var(--gold));
+      margin: 0 auto 8px; display: block; background: #fff;
     }
-    .node-name { font-size: 0.92rem; font-weight: 800; line-height: 1.25; }
-    .node-actions {
-      display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 8px;
-    }
-    .node-actions .btn { padding: 3px 6px; font-size: 0.64rem; }
+    .node-name { font-size: 0.98rem; font-weight: 900; line-height: 1.25; }
+    .node-actions { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 8px; }
+    .node-actions .btn { padding: 3px 6px; font-size: 0.65rem; }
 
     .grid-view {
-      max-width: 1380px; margin: 10px auto 80px; padding: 0 10px;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;
+      max-width: 1420px; margin: 10px auto 80px; padding: 0 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px;
     }
     .dir-card {
-      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--green);
+      background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--green);
       border-radius: 16px; padding: 12px; display: flex; gap: 10px; align-items: center; cursor: pointer;
     }
 
@@ -243,9 +233,7 @@
       width: 100%; max-width: 540px; background: #fff; border-radius: 18px;
       padding: 18px; max-height: 92vh; overflow-y: auto;
     }
-    .kids-summary {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
-    }
+    .kids-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .kid-stat {
       background: var(--green-soft); border: 1px solid #b9dec9;
       border-radius: 12px; padding: 8px; text-align: center;
@@ -292,10 +280,12 @@
     <div class="auth-card">
       <div class="hk-crest" style="margin:0 auto 12px; background:var(--green-dark);">HK</div>
       <h2 style="color:var(--green-dark); margin-bottom:6px;">HK Family Tree</h2>
-      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:18px;">
-        Full-screen mobile tree canvas with two-finger pinch zoom + button zoom, sons/daughters counts on tap, and permanent IndexedDB save.
-      </p>
-      <button class="btn btn-primary btn-full" onclick="showView('login')">Enter Lineage Portal</button>
+      <p style="color:var(--muted); font-size:0.84rem;">Choose an option:</p>
+      <div class="portal-3-btns">
+        <button class="btn btn-gold btn-full" onclick="openPortalMode('add')">Add Member (Full Screen)</button>
+        <button class="btn btn-outline btn-full" onclick="openPortalMode('pic')">Picture View (HD Image)</button>
+        <button class="btn btn-primary btn-full" onclick="openPortalMode('tree')">Tree View (Full Screen)</button>
+      </div>
     </div>
   </div>
 
@@ -326,7 +316,6 @@
       </div>
       <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
         <span id="rolePill" class="role-pill">VIEW</span>
-        <button id="topAddBtn" class="btn btn-gold hidden" onclick="openForm('')">+ Add</button>
         <button class="btn btn-soft" onclick="exportTreePdf()">PDF</button>
         <button class="btn btn-soft" onclick="exportJson()">Backup</button>
         <label id="importBtn" class="btn btn-soft hidden" style="cursor:pointer;">
@@ -335,6 +324,13 @@
         <button class="btn btn-danger" onclick="logout()">Logout</button>
       </div>
     </header>
+
+    <!-- 3 Main Buttons: Add Member, Picture View, Tree View -->
+    <div class="action-strip">
+      <button id="topAddBtn" class="btn btn-gold hidden" onclick="openForm('')">Add Member</button>
+      <button class="btn btn-outline" onclick="savePictureHd()">Picture View</button>
+      <button class="btn btn-primary" onclick="setMode('tree')">Tree View</button>
+    </div>
 
     <div class="stats-strip">
       <div class="stat-card"><div id="stTotal" class="stat-val">0</div><div class="stat-lbl">Members</div></div>
@@ -362,8 +358,8 @@
     <div class="tree-shell">
       <div class="tree-hud">
         <button class="btn btn-outline" onclick="setMode('dir')">Directory</button>
+        <button class="btn btn-gold" onclick="savePictureHd()">Picture</button>
         <button id="hudAddBtn" class="btn btn-gold hidden" onclick="openForm('')">+ Add</button>
-        <button class="btn btn-soft" onclick="expandAll(true)">Expand</button>
         <button class="btn btn-soft" onclick="zoomBy(-0.05)">-</button>
         <span id="hudZoomLabel" style="font-size:0.74rem; font-weight:800; min-width:38px; text-align:center;">100%</span>
         <button class="btn btn-soft" onclick="zoomBy(0.05)">+</button>
@@ -399,10 +395,13 @@
     </div>
   </div>
 
-  <!-- Add/Edit Modal -->
-  <div id="formModal" class="modal-bg" onclick="closeModal('formModal')">
-    <div class="modal" onclick="event.stopPropagation()">
-      <h3 id="formTitle" style="color:var(--green-dark); margin-bottom:10px;">Add Family Member</h3>
+  <!-- Full-Screen Add/Edit Member Screen -->
+  <div id="formScreen" class="full-screen-form hidden">
+    <div class="form-screen-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="formTitle" style="color:var(--green-dark);">Add Family Member</h3>
+        <button class="btn btn-soft" type="button" onclick="closeFormScreen()">Back</button>
+      </div>
       <form onsubmit="saveMember(event)">
         <input type="hidden" id="fId" />
         <div class="form-grid">
@@ -426,9 +425,9 @@
           <div class="field full"><label>Notes</label><textarea id="fNotes" rows="2" placeholder="Details..."></textarea></div>
           <input type="hidden" id="fParent" />
         </div>
-        <div style="display:flex; gap:8px; margin-top:6px;">
-          <button class="btn btn-primary" style="flex:1;" type="submit">Save Permanently</button>
-          <button class="btn btn-soft" type="button" onclick="closeModal('formModal')">Cancel</button>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="btn btn-primary" style="flex:1; padding:11px;" type="submit">Save Permanently</button>
+          <button class="btn btn-soft" type="button" onclick="closeFormScreen()">Cancel</button>
         </div>
       </form>
     </div>
@@ -438,13 +437,22 @@
   <div id="printSheet"></div>
 
   <script>
-    const DATA_KEY = "hk_tree_permanent_v11";
-    const LEGACY_KEYS = ["hk_tree_permanent_v10", "hk_tree_permanent_v9", "hk_tree_permanent_v8", "hk_tree_permanent_v7", "hk_tree_permanent_v6", "hk_tree_permanent_v5", "hk_tree_permanent_v4", "hk_tree_permanent_v3"];
-    const LEGACY_DBS = ["hk_family_db_v10", "hk_family_db_v9", "hk_family_db_v8", "hk_family_db_v7", "hk_family_db_v6", "hk_family_db"];
+    const DATA_KEY = "hk_tree_permanent_v13";
+    const LEGACY_KEYS = ["hk_tree_permanent_v12", "hk_tree_permanent_v11", "hk_tree_permanent_v10", "hk_tree_permanent_v9", "hk_tree_permanent_v8", "hk_tree_permanent_v7", "hk_tree_permanent_v6", "hk_tree_permanent_v5", "hk_tree_permanent_v4", "hk_tree_permanent_v3"];
+    const LEGACY_DBS = ["hk_family_db_v12", "hk_family_db_v11", "hk_family_db_v10", "hk_family_db_v9", "hk_family_db_v8", "hk_family_db_v7", "hk_family_db_v6", "hk_family_db"];
     const SESSION_KEY = "hk_tree_session_v1";
     const ACCOUNTS = [
       { reg: "ADMIN-01", pass: "1234", role: "admin" },
       { reg: "HK-2026", pass: "1122", role: "viewer" }
+    ];
+
+    const BRANCH_PALETTES = [
+      { color: "#0f7648", bg: "#eefaf3" },
+      { color: "#1d4ed8", bg: "#eff6ff" },
+      { color: "#b45309", bg: "#fffbeb" },
+      { color: "#7e22ce", bg: "#faf5ff" },
+      { color: "#be123c", bg: "#fff1f2" },
+      { color: "#0f766e", bg: "#f0fdfa" }
     ];
 
     const SEED = [
@@ -464,7 +472,7 @@
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(showToast._tm);
-      showToast._tm = setTimeout(() => t.classList.add("hidden"), 2200);
+      showToast._tm = setTimeout(() => t.classList.add("hidden"), 2300);
     }
 
     function idbOpenAndGet(dbName) {
@@ -485,7 +493,7 @@
     function idbSet(list) {
       return new Promise(res => {
         if (!("indexedDB" in window)) return res(false);
-        const req = indexedDB.open("hk_family_db_v11", 1);
+        const req = indexedDB.open("hk_family_db_v13", 1);
         req.onupgradeneeded = () => req.result.createObjectStore("store");
         req.onsuccess = () => {
           const tx = req.result.transaction("store", "readwrite");
@@ -530,6 +538,7 @@
     let zoom = 1;
     let expanded = new Set();
     let selectedId = null;
+    let pendingPortalMode = "tree";
 
     async function saveMembersSafe() {
       await idbSet(members);
@@ -541,11 +550,7 @@
 
     function getChildren(id) {
       const person = members.find(m => m.id === id);
-      const spouseIds = new Set(
-        members
-          .filter(m => m.spouseId === id || (person && person.spouseId === m.id))
-          .map(m => m.id)
-      );
+      const spouseIds = new Set(members.filter(m => m.spouseId === id || (person && person.spouseId === m.id)).map(m => m.id));
       const seen = new Set();
       return members.filter(m => {
         if (seen.has(m.id)) return false;
@@ -555,12 +560,21 @@
       });
     }
 
+    function getBranchPalette(m, branchIdx = 0) {
+      if (m.parentId === "root") {
+        const roots = members.filter(x => x.parentId === "root");
+        const idx = Math.max(0, roots.findIndex(x => x.id === m.id));
+        return BRANCH_PALETTES[idx % BRANCH_PALETTES.length];
+      }
+      return BRANCH_PALETTES[branchIdx % BRANCH_PALETTES.length];
+    }
+
     const avatar = m => m.photo || (m.gender === "female"
-      ? "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#fce7f3"/><circle cx="40" cy="30" r="14" fill="#be185d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#be185d"/></svg>`)
-      : "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#dcfce7"/><circle cx="40" cy="30" r="14" fill="#15803d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#15803d"/></svg>`));
+      ? "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" fill="#fce7f3"/><circle cx="48" cy="36" r="17" fill="#be185d"/><path d="M18 88c4-18 15-28 30-28s26 10 30 28" fill="#be185d"/></svg>`)
+      : "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" fill="#dcfce7"/><circle cx="48" cy="36" r="17" fill="#15803d"/><path d="M18 88c4-18 15-28 30-28s26 10 30 28" fill="#15803d"/></svg>`));
 
     (async function init(){
-      for (const db of [...LEGACY_DBS, "hk_family_db_v11"]) {
+      for (const db of [...LEGACY_DBS, "hk_family_db_v13"]) {
         const data = await idbOpenAndGet(db);
         if (data && data.length) members = mergeLists(members, data);
       }
@@ -580,35 +594,49 @@
       setupPinchZoom();
     })();
 
-    /* Two-finger pinch-to-zoom strictly inside the tree stage */
+    function openPortalMode(target) {
+      pendingPortalMode = target;
+      if (session && session.role) {
+        applyRole();
+        showView("app");
+        runPortalTarget(target);
+      } else {
+        showView("login");
+      }
+    }
+
+    function runPortalTarget(target) {
+      if (target === "add") {
+        if (session && session.role === "admin") openForm("");
+        else { setMode("tree"); showToast("Admin login required to add"); }
+        return;
+      }
+      setMode("tree");
+      if (target === "pic") setTimeout(savePictureHd, 250);
+    }
+
     function setupPinchZoom() {
       const stage = document.getElementById("treeStage");
-      let startDist = 0;
-      let startZoom = 1;
-      let panStartX = 0, panStartY = 0, scrollStartL = 0, scrollStartT = 0;
-
-      const dist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+      let startDist = 0, startZoom = 1, panX = 0, panY = 0, startL = 0, startT = 0;
+      const dist = (a, b) => Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
 
       stage.addEventListener("touchstart", e => {
         if (e.touches.length === 2) {
           startDist = dist(e.touches[0], e.touches[1]);
           startZoom = zoom;
         } else if (e.touches.length === 1) {
-          panStartX = e.touches[0].clientX;
-          panStartY = e.touches[0].clientY;
-          scrollStartL = stage.scrollLeft;
-          scrollStartT = stage.scrollTop;
+          panX = e.touches[0].clientX; panY = e.touches[0].clientY;
+          startL = stage.scrollLeft; startT = stage.scrollTop;
         }
       }, { passive: true });
 
       stage.addEventListener("touchmove", e => {
         if (e.touches.length === 2 && startDist > 0) {
           e.preventDefault();
-          const curDist = dist(e.touches[0], e.touches[1]);
-          setZoom(startZoom * (curDist / startDist));
+          setZoom(startZoom * (dist(e.touches[0], e.touches[1]) / startDist));
         } else if (e.touches.length === 1) {
-          stage.scrollLeft = scrollStartL - (e.touches[0].clientX - panStartX);
-          stage.scrollTop = scrollStartT - (e.touches[0].clientY - panStartY);
+          stage.scrollLeft = startL - (e.touches[0].clientX - panX);
+          stage.scrollTop = startT - (e.touches[0].clientY - panY);
         }
       }, { passive: false });
 
@@ -634,7 +662,7 @@
       }
       session = { reg: acc.reg, role: acc.role };
       localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      applyRole(); showView("app"); setMode("tree");
+      applyRole(); showView("app"); runPortalTarget(pendingPortalMode);
     }
 
     function logout() {
@@ -689,13 +717,14 @@
       return kids.length ? 1 + Math.max(...kids.map(k => getDepth(k.id, seen))) : 1;
     }
 
-    function renderNode(m, isRoot = false) {
+    function renderNode(m, isRoot = false, branchIdx = 0) {
       const kids = members.filter(k => k.parentId === m.id);
       const isOpen = expanded.has(m.id);
       const isAdmin = session && session.role === "admin";
-      const cls = isRoot ? "root" : (m.gender === "female" ? "female" : "");
+      const pal = getBranchPalette(m, branchIdx);
+      const styleAttr = isRoot ? "" : `style="--branch-color:${pal.color};--branch-bg:${pal.bg};"`;
       const card = `
-        <div class="node-card ${cls}" onclick="openProfile('${m.id}')">
+        <div class="node-card ${isRoot ? "root" : ""}" ${styleAttr} onclick="openProfile('${m.id}')">
           <img class="avatar" src="${avatar(m)}" alt="${m.name}" />
           <div class="node-name">${m.name}</div>
           <div class="node-actions" onclick="event.stopPropagation()">
@@ -707,8 +736,8 @@
           </div>
         </div>
       `;
-      if (!kids.length || !isOpen) return `<li>${card}</li>`;
-      return `<li>${card}<ul>${kids.map(k => renderNode(k, false)).join("")}</ul></li>`;
+      if (!kids.length || !isOpen) return `<li ${styleAttr}>${card}</li>`;
+      return `<li ${styleAttr}>${card}<ul>${kids.map((k, i) => renderNode(k, false, m.parentId === "root" ? branchIdx : (branchIdx + i))).join("")}</ul></li>`;
     }
 
     function render() {
@@ -724,7 +753,7 @@
       if (mode === "tree") {
         document.getElementById("treeZoom").innerHTML = q
           ? `<div class="grid-view" style="margin:0;">${members.filter(match).map(dirCard).join("")}</div>`
-          : `<ul class="tree">${roots.map(r => renderNode(r, true)).join("")}</ul>`;
+          : `<ul class="tree">${roots.map((r, i) => renderNode(r, true, i)).join("")}</ul>`;
         requestAnimationFrame(applyZoom);
       } else {
         document.getElementById("dirStage").innerHTML = members.filter(match).map(dirCard).join("");
@@ -746,6 +775,33 @@
           </div>
         </div>
       `;
+    }
+
+    function savePictureHd() {
+      const el = document.getElementById("treeZoom");
+      const rect = el.getBoundingClientRect();
+      const w = Math.max(800, Math.ceil(rect.width * 1.5));
+      const h = Math.max(500, Math.ceil(rect.height * 1.5));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+        <rect width="100%" height="100%" fill="#f4f7f5"/>
+        <foreignObject width="100%" height="100%">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="transform:scale(1.5);transform-origin:top left;">${el.innerHTML}</div>
+        </foreignObject>
+      </svg>`;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f4f7f5"; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "hk-family-tree-hd.png";
+        a.click();
+        showToast("HD Picture Saved");
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
     function openProfile(id) {
@@ -822,9 +878,10 @@
       toggleDeathField();
       document.getElementById("formTitle").textContent = parentId ? "Add Child" : "Add Family Member";
       fillRelationSelects("", "", "");
-      document.getElementById("formModal").classList.add("open");
+      document.getElementById("formScreen").classList.remove("hidden");
     }
 
+    function closeFormScreen() { document.getElementById("formScreen").classList.add("hidden"); }
     function addChildFromProfile() { const pid = selectedId; closeModal("profileModal"); openForm(pid); }
     function editFromProfile() { const id = selectedId; closeModal("profileModal"); openEditById(id); }
 
@@ -850,7 +907,7 @@
       document.getElementById("fNotes").value = m.notes || "";
       document.getElementById("formTitle").textContent = "Edit Member";
       fillRelationSelects(m.id, m.spouseId || "", m.motherId || "");
-      document.getElementById("formModal").classList.add("open");
+      document.getElementById("formScreen").classList.remove("hidden");
     }
 
     function deleteFromProfile() { const id = selectedId; closeModal("profileModal"); deleteById(id); }
@@ -916,14 +973,12 @@
       };
 
       members = id ? members.map(m => m.id === id ? rec : m) : [...members, rec];
-      if (spouseId) {
-        members = members.map(m => m.id === spouseId ? { ...m, spouseId: rec.id } : m);
-      }
+      if (spouseId) members = members.map(m => m.id === spouseId ? { ...m, spouseId: rec.id } : m);
       if (rec.parentId) expanded.add(rec.parentId);
       if (rec.motherId) expanded.add(rec.motherId);
       expanded.add(rec.id);
       await saveMembersSafe();
-      closeModal("formModal");
+      closeFormScreen();
       render();
       showToast("Saved: " + rec.name);
     }
