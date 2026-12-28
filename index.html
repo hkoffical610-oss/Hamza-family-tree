@@ -106,22 +106,22 @@
     .btn-full { width: 100%; justify-content: center; padding: 12px; font-size: 0.94rem; }
 
     .stats-strip {
-      max-width: 1240px; margin: 12px auto 0; padding: 0 12px;
+      max-width: 1380px; margin: 10px auto 0; padding: 0 10px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
     }
     @media (max-width: 600px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
     .stat-card {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 10px; text-align: center; border-top: 3px solid var(--gold);
+      padding: 8px 10px; text-align: center; border-top: 3px solid var(--gold);
       box-shadow: 0 4px 10px rgba(9, 53, 34, 0.04);
     }
-    .stat-val { font-size: 1.25rem; font-weight: 900; color: var(--green-dark); }
-    .stat-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-size: 1.2rem; font-weight: 900; color: var(--green-dark); }
+    .stat-lbl { font-size: 0.66rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
 
-    .toolbar-wrap { max-width: 1240px; margin: 10px auto 0; padding: 0 12px; }
+    .toolbar-wrap { max-width: 1380px; margin: 8px auto 0; padding: 0 10px; }
     .toolbar {
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+      padding: 9px 12px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
       box-shadow: 0 4px 10px rgba(9, 53, 34, 0.04);
     }
     .search-box {
@@ -129,37 +129,27 @@
       border: 1px solid var(--border); background: #f8fbf9; font-size: 0.85rem;
     }
 
-    /* Zoom ONLY inside treeStage (1% to 100%) */
-    .tree-shell {
-      max-width: 1240px; margin: 10px auto 80px; padding: 0 12px;
-    }
+    .tree-shell { max-width: 1380px; margin: 10px auto 80px; padding: 0 10px; }
     .tree-stage {
       background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 18px; overflow: auto; height: 56vh; min-height: 360px;
+      border-radius: 18px; overflow: auto; height: 78vh; min-height: 580px;
       position: relative; box-shadow: var(--shadow);
-      touch-action: pan-x pan-y;
-      padding: 14px;
+      touch-action: pan-x pan-y; padding: 20px;
     }
-    .tree-canvas {
-      display: inline-block;
-      min-width: 100%;
-    }
-    .tree-zoom {
-      transform-origin: top center;
-      display: inline-flex; justify-content: center; min-width: 100%;
-    }
+    .tree-canvas { display: inline-block; min-width: 100%; }
+    .tree-zoom { transform-origin: top center; display: inline-flex; justify-content: center; min-width: 100%; }
 
     .tree, .tree ul {
       display: flex; justify-content: center; list-style: none;
-      padding-top: 20px; position: relative;
+      padding-top: 22px; position: relative;
     }
     .tree li {
       display: flex; flex-direction: column; align-items: center;
-      padding: 20px 8px 0; position: relative;
+      padding: 22px 10px 0; position: relative;
     }
     .tree li::before, .tree li::after {
       content: ""; position: absolute; top: 0; right: 50%;
-      width: 50%; height: 20px; border-top: 2px solid var(--gold);
+      width: 50%; height: 22px; border-top: 2px solid var(--gold);
     }
     .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--gold); }
     .tree li:only-child::before, .tree li:only-child::after { display: none; }
@@ -169,51 +159,38 @@
     .tree li:first-child::after { border-radius: 8px 0 0 0; }
     .tree ul::before {
       content: ""; position: absolute; top: 0; left: 50%;
-      border-left: 2px solid var(--gold); width: 0; height: 20px;
+      border-left: 2px solid var(--gold); width: 0; height: 22px;
     }
 
     .node-card {
-      width: 204px; background: #fff;
+      width: 176px; background: #fff;
       border: 1.5px solid var(--border); border-top: 4px solid var(--gold);
-      border-radius: 16px; padding: 11px 10px; text-align: center;
-      box-shadow: 0 6px 16px rgba(9, 53, 34, 0.08);
+      border-radius: 16px; padding: 12px 10px; text-align: center;
+      box-shadow: 0 6px 16px rgba(9, 53, 34, 0.08); cursor: pointer;
     }
     .node-card.root {
-      width: 238px; background: linear-gradient(180deg, var(--green-dark), var(--green));
+      width: 204px; background: linear-gradient(180deg, var(--green-dark), var(--green));
       color: #fff; border-color: #f0d58c;
     }
     .node-card.female { border-top-color: #db2777; background: #fff9fc; }
     .avatar {
-      width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--gold); margin: 0 auto 6px; display: block;
+      width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+      border: 2.5px solid var(--gold); margin: 0 auto 7px; display: block;
       background: var(--green-soft);
     }
-    .node-name { font-size: 0.88rem; font-weight: 800; line-height: 1.25; }
-    .info-boxes {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-      margin-top: 7px; text-align: left;
-    }
-    .mini-box {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 8px; padding: 4px 6px; font-size: 0.64rem;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .node-card.root .mini-box {
-      background: rgba(255,255,255,0.14); border-color: rgba(240, 213, 140, 0.4); color: #fff;
-    }
-    .mini-lbl { display: block; font-size: 0.54rem; font-weight: 700; opacity: 0.72; text-transform: uppercase; }
+    .node-name { font-size: 0.92rem; font-weight: 800; line-height: 1.25; }
     .node-actions {
       display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 8px;
     }
     .node-actions .btn { padding: 3px 6px; font-size: 0.64rem; }
 
     .grid-view {
-      max-width: 1240px; margin: 10px auto 80px; padding: 0 12px;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 10px;
+      max-width: 1380px; margin: 10px auto 80px; padding: 0 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;
     }
     .dir-card {
       background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--green);
-      border-radius: 16px; padding: 12px; display: flex; gap: 10px; align-items: flex-start;
+      border-radius: 16px; padding: 12px; display: flex; gap: 10px; align-items: center; cursor: pointer;
     }
 
     .modal-bg {
@@ -222,9 +199,19 @@
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 520px; background: #fff; border-radius: 18px;
-      padding: 18px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 540px; background: #fff; border-radius: 18px;
+      padding: 18px; max-height: 92vh; overflow-y: auto;
     }
+    .kids-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .kid-stat {
+      background: var(--green-soft); border: 1px solid #b9dec9;
+      border-radius: 12px; padding: 8px; text-align: center;
+    }
+    .kid-stat b { display: block; font-size: 1.15rem; color: var(--green-dark); }
+    .kid-stat span { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+
     .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .detail-box {
       background: var(--bg); border: 1px solid var(--border);
@@ -265,7 +252,7 @@
       <div class="hk-crest" style="margin:0 auto 12px; background:var(--green-dark);">HK</div>
       <h2 style="color:var(--green-dark); margin-bottom:6px;">HK Family Tree</h2>
       <p style="color:var(--muted); font-size:0.85rem; margin-bottom:18px;">
-        Locked mobile layout, 1%–100% tree-only zoom, permanent IndexedDB save, photos, residence, and PDF export.
+        Clean photo + name cards, sons/daughters counts on tap, two-way spouse &amp; cousin mother links without duplicates, and permanent IndexedDB save.
       </p>
       <button class="btn btn-primary btn-full" onclick="showView('login')">Enter Lineage Portal</button>
     </div>
@@ -319,7 +306,7 @@
       <div class="toolbar">
         <button id="tabTree" class="btn btn-primary" onclick="setMode('tree')">Tree</button>
         <button id="tabDir" class="btn btn-outline" onclick="setMode('dir')">Directory</button>
-        <input id="searchInput" class="search-box" placeholder="Search name, residence, wife, job..." oninput="render()" />
+        <input id="searchInput" class="search-box" placeholder="Search name, residence, marriage, job..." oninput="render()" />
         <button class="btn btn-soft" onclick="expandAll(true)">Expand</button>
         <button class="btn btn-soft" onclick="expandAll(false)">Collapse</button>
         <button class="btn btn-outline" onclick="zoomBy(-0.05)">-</button>
@@ -345,10 +332,11 @@
   <div id="profileModal" class="modal-bg" onclick="closeModal('profileModal')">
     <div class="modal" onclick="event.stopPropagation()">
       <div style="text-align:center; margin-bottom:10px;">
-        <img id="pAvatar" class="avatar" style="width:84px; height:84px;" />
-        <h3 id="pName" style="color:var(--green-dark); font-size:1.15rem;"></h3>
-        <div id="pSub" style="font-size:0.8rem; color:var(--muted);"></div>
+        <img id="pAvatar" class="avatar" style="width:86px; height:86px;" />
+        <h3 id="pName" style="color:var(--green-dark); font-size:1.18rem;"></h3>
+        <div id="pSub" style="font-size:0.82rem; color:var(--muted); font-weight:700;"></div>
       </div>
+      <div id="pKidsSummary" class="kids-summary"></div>
       <div id="pBody" class="detail-grid"></div>
       <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
         <button class="btn btn-gold" onclick="exportProfilePdf()">Save PDF</button>
@@ -367,13 +355,17 @@
       <form onsubmit="saveMember(event)">
         <input type="hidden" id="fId" />
         <div class="form-grid">
-          <div class="field full"><label>Full Name *</label><input id="fName" required placeholder="e.g., Child Name" /></div>
+          <div class="field full"><label>Full Name *</label><input id="fName" required placeholder="e.g., Member / Child Name" /></div>
           <div class="field"><label>Gender</label><select id="fGender"><option value="male">Male</option><option value="female">Female</option></select></div>
-          <div class="field"><label>Parent / Father</label><select id="fParent"></select></div>
-          <div class="field full"><label>Where They Live (Village / City) *</label><input id="fLoc" required placeholder="e.g., Bani Gala, Islamabad" /></div>
-          <div class="field"><label>Birth Date / Year</label><input id="fDob" placeholder="e.g., 1995-04-10" /></div>
-          <div class="field"><label>Status</label><select id="fStatus" onchange="toggleDeathField()"><option value="Alive">Alive</option><option value="Late (Marhoom)">Late (Marhoom)</option></select></div>
-          <div id="deathWrap" class="field full hidden"><label>Date of Passing</label><input id="fDod" placeholder="e.g., 2020-03-18" /></div>
+          <div class="field"><label>Status (Alive / Late)</label><select id="fStatus" onchange="toggleDeathField()"><option value="Alive">Alive</option><option value="Late (Marhoom)">Late (Marhoom)</option></select></div>
+          <div class="field"><label>Date of Birth</label><input id="fDob" placeholder="e.g., 1995-04-10" /></div>
+          <div id="deathWrap" class="field hidden"><label>Date of Death (Wafat)</label><input id="fDod" placeholder="e.g., 2020-03-18" /></div>
+          <div class="field"><label>Marriage Date (Shadi Kab Hui)</label><input id="fMarriageDate" placeholder="e.g., 2015-08-12" /></div>
+          <div class="field"><label>Birth Place (Where Born)</label><input id="fBirthPlace" placeholder="e.g., Swabi" /></div>
+          <div class="field"><label>Previously Lived In (Before)</label><input id="fPrevLoc" placeholder="e.g., Bani Gala" /></div>
+          <div class="field"><label>Now Lives In (Current)</label><input id="fLoc" placeholder="e.g., Islamabad" /></div>
+          <div class="field"><label>Spouse / Husband-Wife Link</label><select id="fSpouse"></select></div>
+          <div class="field"><label>Mother / Cousin Link (No Duplicate)</label><select id="fMother"></select></div>
           <div class="field"><label>Wife / Wives</label><input id="fWives" placeholder="Names" /></div>
           <div class="field"><label>Sisters</label><input id="fSisters" placeholder="Names" /></div>
           <div class="field"><label>Occupation</label><input id="fJob" placeholder="Job / Role" /></div>
@@ -381,6 +373,7 @@
           <div class="field"><label>Photo (Auto-compressed)</label><input id="fPhoto" type="file" accept="image/*" /></div>
           <div class="field"><label>Wife Photo (Optional)</label><input id="fWifePhoto" type="file" accept="image/*" /></div>
           <div class="field full"><label>Notes</label><textarea id="fNotes" rows="2" placeholder="Details..."></textarea></div>
+          <input type="hidden" id="fParent" />
         </div>
         <div style="display:flex; gap:8px; margin-top:6px;">
           <button class="btn btn-primary" style="flex:1;" type="submit">Save Permanently</button>
@@ -394,7 +387,9 @@
   <div id="printSheet"></div>
 
   <script>
-    const DATA_KEY = "hk_tree_permanent_v7";
+    const DATA_KEY = "hk_tree_permanent_v10";
+    const LEGACY_KEYS = ["hk_tree_permanent_v9", "hk_tree_permanent_v8", "hk_tree_permanent_v7", "hk_tree_permanent_v6", "hk_tree_permanent_v5", "hk_tree_permanent_v4", "hk_tree_permanent_v3"];
+    const LEGACY_DBS = ["hk_family_db_v9", "hk_family_db_v8", "hk_family_db_v7", "hk_family_db_v6", "hk_family_db"];
     const SESSION_KEY = "hk_tree_session_v1";
     const ACCOUNTS = [
       { reg: "ADMIN-01", pass: "1234", role: "admin" },
@@ -402,15 +397,15 @@
     ];
 
     const SEED = [
-      { id: "root", parentId: "", name: "Khasta Gul Baba", gender: "male", dob: "c. 1910", dod: "c. 1985", status: "Late (Marhoom)", wives: "Family Matriarch", sisters: "", loc: "Swabi / Bani Gala", job: "Grand Patriarch", phone: "", notes: "Root ancestor.", photo: "", wifePhoto: "" },
-      { id: "m-gul", parentId: "root", name: "Muhammad Gul", gender: "male", dob: "c. 1940", dod: "", status: "Late (Marhoom)", wives: "BiBi Ayesha", sisters: "", loc: "Bani Gala", job: "Elder", phone: "", notes: "1st son.", photo: "", wifePhoto: "" },
-      { id: "i-gul", parentId: "root", name: "Islam Gul", gender: "male", dob: "c. 1944", dod: "", status: "Late (Marhoom)", wives: "BiBi Zainab", sisters: "", loc: "Swabi", job: "Elder", phone: "", notes: "2nd son.", photo: "", wifePhoto: "" },
-      { id: "a-gul", parentId: "root", name: "Astab Gul", gender: "male", dob: "c. 1948", dod: "", status: "Late (Marhoom)", wives: "BiBi Ruqaiya", sisters: "", loc: "Islamabad", job: "Civil Servant", phone: "", notes: "3rd son.", photo: "", wifePhoto: "" },
-      { id: "b-gul", parentId: "root", name: "Badshah Gul", gender: "male", dob: "c. 1952", dod: "", status: "Late (Marhoom)", wives: "BiBi Khadija", sisters: "", loc: "Bani Gala, Islamabad", job: "Entrepreneur", phone: "", notes: "4th son.", photo: "", wifePhoto: "" },
-      { id: "mg-1", parentId: "m-gul", name: "Liaqat Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
-      { id: "mg-2", parentId: "m-gul", name: "Sharafat Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
-      { id: "mg-3", parentId: "m-gul", name: "Silsilat Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "Swabi", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
-      { id: "mg-4", parentId: "m-gul", name: "Sar Daraz Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" }
+      { id: "root", parentId: "", motherId: "", spouseId: "", name: "Khasta Gul Baba", gender: "male", dob: "c. 1910", dod: "c. 1985", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "Family Matriarch", sisters: "", loc: "Swabi / Bani Gala", job: "Grand Patriarch", phone: "", notes: "Root ancestor.", photo: "", wifePhoto: "" },
+      { id: "m-gul", parentId: "root", motherId: "", spouseId: "", name: "Muhammad Gul", gender: "male", dob: "c. 1940", dod: "", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "BiBi Ayesha", sisters: "", loc: "Bani Gala", job: "Elder", phone: "", notes: "1st son.", photo: "", wifePhoto: "" },
+      { id: "i-gul", parentId: "root", motherId: "", spouseId: "", name: "Islam Gul", gender: "male", dob: "c. 1944", dod: "", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "BiBi Zainab", sisters: "", loc: "Swabi", job: "Elder", phone: "", notes: "2nd son.", photo: "", wifePhoto: "" },
+      { id: "a-gul", parentId: "root", motherId: "", spouseId: "", name: "Astab Gul", gender: "male", dob: "c. 1948", dod: "", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "BiBi Ruqaiya", sisters: "", loc: "Islamabad", job: "Civil Servant", phone: "", notes: "3rd son.", photo: "", wifePhoto: "" },
+      { id: "b-gul", parentId: "root", motherId: "", spouseId: "", name: "Badshah Gul", gender: "male", dob: "c. 1952", dod: "", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "BiBi Khadija", sisters: "", loc: "Bani Gala, Islamabad", job: "Entrepreneur", phone: "", notes: "4th son.", photo: "", wifePhoto: "" },
+      { id: "mg-1", parentId: "m-gul", motherId: "", spouseId: "", name: "Liaqat Khan", gender: "male", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
+      { id: "mg-2", parentId: "m-gul", motherId: "", spouseId: "", name: "Sharafat Khan", gender: "male", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
+      { id: "mg-3", parentId: "m-gul", motherId: "", spouseId: "", name: "Silsilat Khan", gender: "male", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "", loc: "Swabi", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
+      { id: "mg-4", parentId: "m-gul", motherId: "", spouseId: "", name: "Sar Daraz Khan", gender: "male", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" }
     ];
 
     function showToast(msg) {
@@ -421,25 +416,10 @@
       showToast._tm = setTimeout(() => t.classList.add("hidden"), 2200);
     }
 
-    function idbSet(list) {
-      return new Promise(res => {
-        if (!("indexedDB" in window)) return res(false);
-        const req = indexedDB.open("hk_family_db_v7", 1);
-        req.onupgradeneeded = () => req.result.createObjectStore("store");
-        req.onsuccess = () => {
-          const tx = req.result.transaction("store", "readwrite");
-          tx.objectStore("store").put(list, "members");
-          tx.oncomplete = () => res(true);
-          tx.onerror = () => res(false);
-        };
-        req.onerror = () => res(false);
-      });
-    }
-
-    function idbGet() {
+    function idbOpenAndGet(dbName) {
       return new Promise(res => {
         if (!("indexedDB" in window)) return res(null);
-        const req = indexedDB.open("hk_family_db_v7", 1);
+        const req = indexedDB.open(dbName, 1);
         req.onupgradeneeded = () => req.result.createObjectStore("store");
         req.onsuccess = () => {
           const tx = req.result.transaction("store", "readonly");
@@ -451,22 +431,53 @@
       });
     }
 
-    function loadMembersSync() {
-      try {
-        const raw = localStorage.getItem(DATA_KEY);
-        if (raw !== null) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+    function idbSet(list) {
+      return new Promise(res => {
+        if (!("indexedDB" in window)) return res(false);
+        const req = indexedDB.open("hk_family_db_v10", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("store");
+        req.onsuccess = () => {
+          const tx = req.result.transaction("store", "readwrite");
+          tx.objectStore("store").put(list, "members");
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => res(false);
+        };
+        req.onerror = () => res(false);
+      });
+    }
+
+    function mergeLists(baseList, extraList) {
+      if (!Array.isArray(extraList) || !extraList.length) return baseList;
+      const map = new Map(baseList.map(m => [m.id, m]));
+      extraList.forEach(m => {
+        if (!map.has(m.id)) map.set(m.id, m);
+        else {
+          const cur = map.get(m.id);
+          map.set(m.id, { ...m, ...cur, photo: cur.photo || m.photo || "", wifePhoto: cur.wifePhoto || m.wifePhoto || "" });
         }
-      } catch (_) {}
-      return SEED.slice();
+      });
+      return Array.from(map.values());
+    }
+
+    function loadMembersSync() {
+      let list = SEED.slice();
+      for (const k of [...LEGACY_KEYS].reverse().concat(DATA_KEY)) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) list = mergeLists(list, parsed);
+          }
+        } catch (_) {}
+      }
+      return list;
     }
 
     let members = loadMembersSync();
     let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
     let mode = "tree";
     let zoom = 1;
-    let expanded = new Set(["root", "m-gul", "i-gul", "a-gul", "b-gul", "mg-1", "mg-2", "mg-3", "mg-4"]);
+    let expanded = new Set();
     let selectedId = null;
 
     async function saveMembersSafe() {
@@ -477,18 +488,32 @@
       } catch (_) {}
     }
 
-    const getChildren = id => members.filter(m => m.parentId === id);
+    function getChildren(id) {
+      const person = members.find(m => m.id === id);
+      const spouseIds = new Set(
+        members
+          .filter(m => m.spouseId === id || (person && person.spouseId === m.id))
+          .map(m => m.id)
+      );
+      const seen = new Set();
+      return members.filter(m => {
+        if (seen.has(m.id)) return false;
+        const match = m.parentId === id || m.motherId === id || (spouseIds.has(m.parentId) && m.motherId === id);
+        if (match) seen.add(m.id);
+        return match;
+      });
+    }
+
     const avatar = m => m.photo || (m.gender === "female"
       ? "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#fce7f3"/><circle cx="40" cy="30" r="14" fill="#be185d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#be185d"/></svg>`)
       : "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#dcfce7"/><circle cx="40" cy="30" r="14" fill="#15803d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#15803d"/></svg>`));
 
     (async function init(){
-      const idbData = await idbGet();
-      if (idbData && idbData.length >= members.length) {
-        members = idbData;
-      } else {
-        await saveMembersSafe();
+      for (const db of [...LEGACY_DBS, "hk_family_db_v10"]) {
+        const data = await idbOpenAndGet(db);
+        if (data && data.length) members = mergeLists(members, data);
       }
+      await saveMembersSafe();
       members.forEach(m => expanded.add(m.id));
       let p = 0;
       const t = setInterval(() => {
@@ -553,7 +578,7 @@
       const c = document.getElementById("treeCanvas");
       z.style.transform = `scale(${scale})`;
       const rect = z.getBoundingClientRect();
-      c.style.height = Math.max(260, Math.ceil(rect.height + 24)) + "px";
+      c.style.height = Math.max(520, Math.ceil(rect.height + 24)) + "px";
       document.getElementById("zoomLabel").textContent = pct + "%";
       const s = document.getElementById("zoomSlider");
       if (s) s.value = pct;
@@ -565,28 +590,20 @@
     function getDepth(id, seen = new Set()) {
       if (seen.has(id)) return 1;
       seen.add(id);
-      const kids = getChildren(id);
+      const kids = members.filter(m => m.parentId === id);
       return kids.length ? 1 + Math.max(...kids.map(k => getDepth(k.id, seen))) : 1;
     }
 
     function renderNode(m, isRoot = false) {
-      const kids = getChildren(m.id);
-      const boys = kids.filter(k => k.gender !== "female").length;
-      const girls = kids.filter(k => k.gender === "female").length;
+      const kids = members.filter(k => k.parentId === m.id);
       const isOpen = expanded.has(m.id);
       const isAdmin = session && session.role === "admin";
       const cls = isRoot ? "root" : (m.gender === "female" ? "female" : "");
       const card = `
-        <div class="node-card ${cls}">
+        <div class="node-card ${cls}" onclick="openProfile('${m.id}')">
           <img class="avatar" src="${avatar(m)}" alt="${m.name}" />
           <div class="node-name">${m.name}</div>
-          <div class="info-boxes">
-            <div class="mini-box"><span class="mini-lbl">Lives In</span>${m.loc || "—"}</div>
-            <div class="mini-box"><span class="mini-lbl">Children</span>${kids.length} (${boys}M/${girls}F)</div>
-            <div class="mini-box"><span class="mini-lbl">Born</span>${m.dob || "—"}</div>
-            <div class="mini-box"><span class="mini-lbl">Status</span>${m.dod || m.status || "Alive"}</div>
-          </div>
-          <div class="node-actions">
+          <div class="node-actions" onclick="event.stopPropagation()">
             <button class="btn btn-soft" onclick="openProfile('${m.id}')">View</button>
             ${kids.length ? `<button class="btn btn-outline" onclick="toggleNode('${m.id}')">${isOpen ? "Hide" : "Tree"}</button>` : ""}
             ${isAdmin ? `<button class="btn btn-gold" onclick="openForm('${m.id}')">+ Child</button>` : ""}
@@ -607,7 +624,7 @@
       document.getElementById("stGen").textContent = roots.length ? Math.max(...roots.map(r => getDepth(r.id))) : 0;
 
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const match = m => !q || [m.name, m.wives, m.sisters, m.loc, m.job, m.phone, m.notes, m.dob, m.dod].join(" ").toLowerCase().includes(q);
+      const match = m => !q || [m.name, m.wives, m.sisters, m.loc, m.prevLoc, m.birthPlace, m.marriageDate, m.job, m.phone, m.notes, m.dob, m.dod].join(" ").toLowerCase().includes(q);
 
       if (mode === "tree") {
         document.getElementById("treeZoom").innerHTML = q
@@ -620,17 +637,13 @@
     }
 
     function dirCard(m) {
-      const parent = members.find(p => p.id === m.parentId);
-      const kids = getChildren(m.id);
       const isAdmin = session && session.role === "admin";
       return `
-        <div class="dir-card">
-          <img class="avatar" style="margin:0; width:54px; height:54px;" src="${avatar(m)}" />
+        <div class="dir-card" onclick="openProfile('${m.id}')">
+          <img class="avatar" style="margin:0; width:56px; height:56px;" src="${avatar(m)}" />
           <div style="flex:1; min-width:0;">
-            <div style="font-weight:800; font-size:0.9rem; color:var(--green-dark);">${m.name}</div>
-            <div style="font-size:0.73rem; color:var(--muted);">Lives in: <b>${m.loc || "—"}</b></div>
-            <div style="font-size:0.72rem; color:var(--muted);">Parent: ${parent ? parent.name : "Root"} • Children: ${kids.length}</div>
-            <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:6px;">
+            <div style="font-weight:800; font-size:0.94rem; color:var(--green-dark);">${m.name}</div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:6px;" onclick="event.stopPropagation()">
               <button class="btn btn-outline" onclick="openProfile('${m.id}')">View</button>
               ${isAdmin ? `<button class="btn btn-primary" onclick="openEditById('${m.id}')">Edit</button>` : ""}
               ${isAdmin ? `<button class="btn btn-danger" onclick="deleteById('${m.id}')">Del</button>` : ""}
@@ -645,6 +658,8 @@
       if (!m) return;
       selectedId = id;
       const parent = members.find(p => p.id === m.parentId);
+      const mother = members.find(p => p.id === m.motherId);
+      const spouse = members.find(p => p.id === m.spouseId) || members.find(p => p.spouseId === m.id);
       const kids = getChildren(m.id);
       const boys = kids.filter(k => k.gender !== "female").length;
       const girls = kids.filter(k => k.gender === "female").length;
@@ -653,16 +668,27 @@
       document.getElementById("pAvatar").src = avatar(m);
       document.getElementById("pName").textContent = m.name;
       document.getElementById("pSub").textContent = `${m.gender === "female" ? "Female" : "Male"} • ${m.status || "Alive"}`;
+      document.getElementById("pKidsSummary").innerHTML = `
+        <div class="kid-stat"><b>${kids.length}</b><span>Total Children</span></div>
+        <div class="kid-stat"><b>${boys}</b><span>Sons (بیٹے)</span></div>
+        <div class="kid-stat"><b>${girls}</b><span>Daughters (بیٹیاں)</span></div>
+      `;
       document.getElementById("pBody").innerHTML = `
-        <div class="detail-box"><small>Lives In</small>${m.loc || "—"}</div>
-        <div class="detail-box"><small>Parent</small>${parent ? parent.name : "Root"}</div>
-        <div class="detail-box"><small>Birthday</small>${m.dob || "—"}</div>
-        <div class="detail-box"><small>Passing</small>${m.dod || (m.status === "Late (Marhoom)" ? "Recorded" : "Alive")}</div>
+        <div class="detail-box"><small>Life Status</small>${m.status || "Alive"}</div>
+        <div class="detail-box"><small>Date of Birth</small>${m.dob || "—"}</div>
+        <div class="detail-box"><small>Date of Death</small>${m.dod || (m.status === "Late (Marhoom)" ? "Recorded" : "Alive")}</div>
+        <div class="detail-box"><small>Marriage Date</small>${m.marriageDate || "—"}</div>
+        <div class="detail-box"><small>Birth Place</small>${m.birthPlace || "—"}</div>
+        <div class="detail-box"><small>Previously Lived In</small>${m.prevLoc || "—"}</div>
+        <div class="detail-box"><small>Now Lives In</small>${m.loc || "—"}</div>
+        <div class="detail-box"><small>Spouse Link</small>${spouse ? spouse.name : "—"}</div>
+        <div class="detail-box"><small>Mother / Cousin Link</small>${mother ? mother.name : "—"}</div>
+        <div class="detail-box"><small>Parent Lineage</small>${parent ? parent.name : "Root"}</div>
         <div class="detail-box"><small>Occupation</small>${m.job || "—"}</div>
         <div class="detail-box"><small>Phone</small>${m.phone || "—"}</div>
-        <div class="detail-box full"><small>Wives</small>${m.wives || "—"}</div>
+        <div class="detail-box full"><small>Wife / Wives</small>${m.wives || "—"}</div>
         <div class="detail-box full"><small>Sisters</small>${m.sisters || "—"}</div>
-        <div class="detail-box full"><small>Children (${kids.length}: ${boys}M, ${girls}F)</small>${kidsList}</div>
+        <div class="detail-box full"><small>Children Names</small>${kidsList}</div>
         <div class="detail-box full"><small>Notes</small>${m.notes || "—"}</div>
         ${m.wifePhoto ? `<div class="detail-box full" style="text-align:center;"><small>Wife Photo</small><img src="${m.wifePhoto}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-top:4px;" /></div>` : ""}
       `;
@@ -674,25 +700,33 @@
       document.getElementById("deathWrap").classList.toggle("hidden", document.getElementById("fStatus").value !== "Late (Marhoom)");
     }
 
-    function fillParents(excludeId, selId) {
-      const s = document.getElementById("fParent");
-      s.innerHTML = `<option value="">Root / Top Level</option>`;
+    function fillRelationSelects(excludeId, spouseId, motherId) {
+      const ss = document.getElementById("fSpouse");
+      ss.innerHTML = `<option value="">None (No Spouse Link)</option>`;
+      const sm = document.getElementById("fMother");
+      sm.innerHTML = `<option value="">None (No Cousin Mother Link)</option>`;
       members.filter(m => m.id !== excludeId).forEach(m => {
-        const o = document.createElement("option");
-        o.value = m.id; o.textContent = m.name;
-        if (m.id === selId) o.selected = true;
-        s.appendChild(o);
+        const os = document.createElement("option");
+        os.value = m.id; os.textContent = m.name;
+        if (m.id === spouseId) os.selected = true;
+        ss.appendChild(os);
+
+        const om = document.createElement("option");
+        om.value = m.id; om.textContent = m.name;
+        if (m.id === motherId) om.selected = true;
+        sm.appendChild(om);
       });
     }
 
     function openForm(parentId) {
       document.getElementById("fId").value = "";
-      ["fName","fDob","fDod","fWives","fSisters","fLoc","fJob","fPhone","fNotes","fPhoto","fWifePhoto"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("fParent").value = parentId || "";
+      ["fName","fDob","fDod","fMarriageDate","fBirthPlace","fPrevLoc","fWives","fSisters","fLoc","fJob","fPhone","fNotes","fPhoto","fWifePhoto"].forEach(id => document.getElementById(id).value = "");
       document.getElementById("fGender").value = "male";
       document.getElementById("fStatus").value = "Alive";
       toggleDeathField();
-      document.getElementById("formTitle").textContent = "Add Family Member";
-      fillParents("", parentId);
+      document.getElementById("formTitle").textContent = parentId ? "Add Child" : "Add Family Member";
+      fillRelationSelects("", "", "");
       document.getElementById("formModal").classList.add("open");
     }
 
@@ -703,12 +737,16 @@
       const m = members.find(x => x.id === id);
       if (!m) return;
       document.getElementById("fId").value = m.id;
+      document.getElementById("fParent").value = m.parentId || "";
       document.getElementById("fName").value = m.name;
       document.getElementById("fGender").value = m.gender || "male";
       document.getElementById("fDob").value = m.dob || "";
       document.getElementById("fStatus").value = m.status || "Alive";
       document.getElementById("fDod").value = m.dod || "";
       toggleDeathField();
+      document.getElementById("fMarriageDate").value = m.marriageDate || "";
+      document.getElementById("fBirthPlace").value = m.birthPlace || "";
+      document.getElementById("fPrevLoc").value = m.prevLoc || "";
       document.getElementById("fWives").value = m.wives || "";
       document.getElementById("fSisters").value = m.sisters || "";
       document.getElementById("fLoc").value = m.loc || "";
@@ -716,7 +754,7 @@
       document.getElementById("fPhone").value = m.phone || "";
       document.getElementById("fNotes").value = m.notes || "";
       document.getElementById("formTitle").textContent = "Edit Member";
-      fillParents(m.id, m.parentId || "");
+      fillRelationSelects(m.id, m.spouseId || "", m.motherId || "");
       document.getElementById("formModal").classList.add("open");
     }
 
@@ -757,15 +795,21 @@
       const photo = await readFile(document.getElementById("fPhoto").files[0], 260, 0.65);
       const wifePhoto = await readFile(document.getElementById("fWifePhoto").files[0], 220, 0.62);
       const status = document.getElementById("fStatus").value;
+      const spouseId = document.getElementById("fSpouse").value;
 
       const rec = {
         id: id || "m-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
         parentId: document.getElementById("fParent").value,
+        motherId: document.getElementById("fMother").value,
+        spouseId,
         name: document.getElementById("fName").value.trim(),
         gender: document.getElementById("fGender").value,
         dob: document.getElementById("fDob").value.trim(),
         status,
         dod: status === "Late (Marhoom)" ? document.getElementById("fDod").value.trim() : "",
+        marriageDate: document.getElementById("fMarriageDate").value.trim(),
+        birthPlace: document.getElementById("fBirthPlace").value.trim(),
+        prevLoc: document.getElementById("fPrevLoc").value.trim(),
         wives: document.getElementById("fWives").value.trim(),
         sisters: document.getElementById("fSisters").value.trim(),
         loc: document.getElementById("fLoc").value.trim(),
@@ -777,7 +821,11 @@
       };
 
       members = id ? members.map(m => m.id === id ? rec : m) : [...members, rec];
+      if (spouseId) {
+        members = members.map(m => m.id === spouseId ? { ...m, spouseId: rec.id } : m);
+      }
       if (rec.parentId) expanded.add(rec.parentId);
+      if (rec.motherId) expanded.add(rec.motherId);
       expanded.add(rec.id);
       await saveMembersSafe();
       closeModal("formModal");
@@ -791,17 +839,20 @@
       const m = members.find(x => x.id === selectedId);
       if (!m) return;
       const parent = members.find(p => p.id === m.parentId);
+      const mother = members.find(p => p.id === m.motherId);
+      const spouse = members.find(p => p.id === m.spouseId) || members.find(p => p.spouseId === m.id);
       const kids = getChildren(m.id);
+      const boys = kids.filter(k => k.gender !== "female").length;
+      const girls = kids.filter(k => k.gender === "female").length;
       document.getElementById("printSheet").innerHTML = `
         <h1 style="color:#093522;border-bottom:3px solid #c6952b;padding-bottom:6px;">HK Family Tree — Record</h1>
         <img src="${avatar(m)}" style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:2px solid #c6952b;margin:10px 0;" />
-        <p><b>Name:</b> ${m.name} | <b>Lives in:</b> ${m.loc || "—"}</p>
-        <p><b>Parent:</b> ${parent ? parent.name : "Root"} | <b>Status:</b> ${m.status}</p>
-        <p><b>Born:</b> ${m.dob || "—"} | <b>Died:</b> ${m.dod || "—"}</p>
-        <p><b>Children (${kids.length}):</b> ${kids.map(k => k.name).join(", ") || "None"}</p>
-        <p><b>Wives:</b> ${m.wives || "—"} | <b>Sisters:</b> ${m.sisters || "—"}</p>
-        <p><b>Job:</b> ${m.job || "—"} | <b>Phone:</b> ${m.phone || "—"}</p>
-        <p><b>Notes:</b> ${m.notes || "—"}</p>
+        <p><b>Name:</b> ${m.name} | <b>Status:</b> ${m.status || "Alive"}</p>
+        <p><b>Born:</b> ${m.dob || "—"} | <b>Died:</b> ${m.dod || "—"} | <b>Married:</b> ${m.marriageDate || "—"}</p>
+        <p><b>Birth Place:</b> ${m.birthPlace || "—"} | <b>Before:</b> ${m.prevLoc || "—"} | <b>Now:</b> ${m.loc || "—"}</p>
+        <p><b>Spouse:</b> ${spouse ? spouse.name : "—"} | <b>Parent:</b> ${parent ? parent.name : "Root"} | <b>Mother Link:</b> ${mother ? mother.name : "—"}</p>
+        <p><b>Children:</b> ${kids.length} (Sons: ${boys}, Daughters: ${girls}) — ${kids.map(k => k.name).join(", ") || "None"}</p>
+        <p><b>Job:</b> ${m.job || "—"} | <b>Phone:</b> ${m.phone || "—"} | <b>Notes:</b> ${m.notes || "—"}</p>
       `;
       window.print();
     }
@@ -809,23 +860,32 @@
     function exportTreePdf() {
       const rows = members.map(m => {
         const parent = members.find(p => p.id === m.parentId);
+        const kids = getChildren(m.id);
+        const boys = kids.filter(k => k.gender !== "female").length;
+        const girls = kids.filter(k => k.gender === "female").length;
         return `<tr>
           <td style="border:1px solid #ccc;padding:6px;">${m.name}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${m.status || "Alive"}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${kids.length} (${boys}M/${girls}F)</td>
+          <td style="border:1px solid #ccc;padding:6px;">${m.marriageDate || "—"}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${m.birthPlace || "—"}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${m.prevLoc || "—"}</td>
           <td style="border:1px solid #ccc;padding:6px;">${m.loc || "—"}</td>
           <td style="border:1px solid #ccc;padding:6px;">${parent ? parent.name : "Root"}</td>
-          <td style="border:1px solid #ccc;padding:6px;">${m.dob || "—"}</td>
-          <td style="border:1px solid #ccc;padding:6px;">${getChildren(m.id).length}</td>
         </tr>`;
       }).join("");
       document.getElementById("printSheet").innerHTML = `
         <h1 style="color:#093522;border-bottom:3px solid #c6952b;padding-bottom:6px;">HK Family Tree — Register</h1>
-        <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;">
+        <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:11px;">
           <thead><tr>
             <th style="border:1px solid #ccc;padding:6px;">Name</th>
-            <th style="border:1px solid #ccc;padding:6px;">Lives In</th>
-            <th style="border:1px solid #ccc;padding:6px;">Parent</th>
-            <th style="border:1px solid #ccc;padding:6px;">Born</th>
+            <th style="border:1px solid #ccc;padding:6px;">Status</th>
             <th style="border:1px solid #ccc;padding:6px;">Children</th>
+            <th style="border:1px solid #ccc;padding:6px;">Married</th>
+            <th style="border:1px solid #ccc;padding:6px;">Birth Place</th>
+            <th style="border:1px solid #ccc;padding:6px;">Before</th>
+            <th style="border:1px solid #ccc;padding:6px;">Now In</th>
+            <th style="border:1px solid #ccc;padding:6px;">Parent</th>
           </tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -848,7 +908,7 @@
         try {
           const data = JSON.parse(r.result);
           if (!Array.isArray(data)) throw new Error();
-          members = data; await saveMembersSafe(); render(); showToast("Restored");
+          members = mergeLists(members, data); await saveMembersSafe(); render(); showToast("Merged & Restored");
         } catch { alert("Invalid JSON file."); }
       };
       r.readAsText(f);
