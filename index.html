@@ -1,923 +1,632 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK Family Tree - ایچ کے فیملی ٹری</title>
+  <title>HK Family Tree — Lineage of Khasta Gul Baba</title>
   <style>
     :root {
-      --bg: #f4f7f5;
-      --card: #ffffff;
-      --primary: #14532d;
-      --primary-light: #dcfce7;
-      --accent: #0f766e;
-      --female: #9d174d;
-      --female-bg: #fce7f3;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --bg: #f6f4ec;
+      --surface: #ffffff;
+      --green-dark: #0f3d28;
+      --green: #165b3b;
+      --green-soft: #e6f2ec;
+      --gold: #b88b2a;
+      --gold-soft: #fbf5e6;
+      --text: #1c2420;
+      --muted: #5c6b63;
+      --border: #dfd6be;
+      --danger: #b91c1c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Noto Nastaliq Urdu", "Segoe UI", Tahoma, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
-
     .hidden { display: none !important; }
 
-    /* Screen 1: Splash Screen */
-    .splash-screen {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #064e3b, #14532d, #0f766e);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      z-index: 100;
+    /* Splash */
+    .splash {
+      position: fixed; inset: 0; z-index: 200;
+      background: radial-gradient(circle at top, #1f6f49, var(--green-dark));
+      color: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; text-align: center;
     }
-
-    .hk-logo {
-      width: 110px;
-      height: 110px;
-      border-radius: 28px;
-      background: rgba(255,255,255,0.14);
-      border: 3px solid rgba(255,255,255,0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.3rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    .hk-crest {
+      width: 82px; height: 82px; border-radius: 22px;
+      border: 2px solid #e7c778; background: rgba(255,255,255,0.08);
+      display: grid; place-items: center; font-size: 1.9rem; font-weight: 800;
+      color: #f6df9e; margin-bottom: 14px;
     }
-
-    .splash-title { font-size: 1.7rem; font-weight: 700; margin-bottom: 6px; }
-    .splash-sub { font-size: 0.95rem; opacity: 0.9; margin-bottom: 24px; }
-
-    .progress-wrap {
-      width: 260px;
-      max-width: 85vw;
-      height: 12px;
-      background: rgba(255,255,255,0.2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 10px;
+    .bar-wrap {
+      width: 240px; height: 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.2); overflow: hidden; margin: 14px 0 8px;
     }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #86efac, #fde047);
-      border-radius: 999px;
+    .bar-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #e7c778, #86efac);
       transition: width 0.08s linear;
     }
 
-    .progress-text { font-size: 0.95rem; font-weight: 700; }
-
-    /* Screen 2: Get Started */
-    .welcome-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(180deg, #ecfdf5, #f4f7f5);
+    /* Auth */
+    .auth-wrap {
+      min-height: 100vh; display: grid; place-items: center; padding: 18px;
+      background: linear-gradient(180deg, #e9f2ed, var(--bg));
     }
-
-    .welcome-card {
-      background: #fff;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 22px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 14px 35px rgba(20,83,45,0.12);
-      border: 1px solid #d1fae5;
+    .auth-card {
+      width: 100%; max-width: 400px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 20px; padding: 26px 22px;
+      box-shadow: 0 14px 34px rgba(15, 61, 40, 0.1); text-align: center;
     }
-
-    .welcome-card .hk-logo {
-      background: var(--primary);
-      color: #fff;
-      margin: 0 auto 16px;
-      width: 86px;
-      height: 86px;
-      font-size: 1.8rem;
-      border: none;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: opacity 0.15s ease;
-    }
-    .btn:hover { opacity: 0.92; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-secondary { background: #e5e7eb; color: var(--text); }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
-    .btn-full { width: 100%; }
-
-    /* Screen 3: Login */
-    .login-card {
-      background: #fff;
-      width: 100%;
-      max-width: 400px;
-      border-radius: 20px;
-      padding: 28px 22px;
-      box-shadow: 0 14px 35px rgba(0,0,0,0.08);
-      border: 1px solid #e5e7eb;
-    }
-
-    .field { margin-bottom: 14px; text-align: right; }
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #374151;
-    }
-
+    .field { text-align: left; margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid #cbd5e1; font-size: 0.9rem; font-family: inherit;
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--primary);
+    .error-box {
+      background: #fee2e2; color: var(--danger); font-size: 0.82rem;
+      padding: 8px 10px; border-radius: 8px; margin-bottom: 10px;
     }
 
-    .error-msg {
-      color: #b91c1c;
-      background: #fee2e2;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-    }
-
-    .demo-hint {
-      margin-top: 16px;
-      padding: 10px;
-      background: #f0fdf4;
-      border: 1px dashed #86efac;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      color: #166534;
-      line-height: 1.7;
-    }
-
-    /* Screen 4: Main Dashboard */
+    /* Header */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: #fff; border-bottom: 2px solid var(--gold);
+      padding: 10px 14px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 8px;
     }
-
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      background: rgba(255,255,255,0.2);
-      border: 1.5px solid rgba(255,255,255,0.7);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-weight: 800;
-      font-size: 0.95rem;
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1.5px solid #e7c778; display: grid; place-items: center;
+      font-weight: 800; color: #f6df9e; font-size: 0.95rem;
+    }
+    .role-pill {
+      background: var(--gold); color: #161616; font-size: 0.72rem;
+      font-weight: 800; padding: 3px 9px; border-radius: 999px;
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 16px;
+    /* Buttons */
+    .btn {
+      border: none; border-radius: 8px; padding: 7px 11px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: #fff; color: var(--green); border: 1px solid var(--green); }
+    .btn-soft { background: #eef2f0; color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-full { width: 100%; justify-content: center; padding: 11px; font-size: 0.92rem; }
+
+    /* Toolbar */
+    .toolbar {
+      max-width: 1200px; margin: 12px auto 0; padding: 0 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .search-box {
+      flex: 1; min-width: 200px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-size: 0.86rem;
+    }
+    .stats-strip {
+      max-width: 1200px; margin: 10px auto 0; padding: 0 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px;
+    }
+    .stat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 10px; text-align: center;
+    }
+    .stat-val { font-size: 1.05rem; font-weight: 800; color: var(--green-dark); }
+    .stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+
+    /* Tree Canvas */
+    .tree-stage {
+      max-width: 1200px; margin: 12px auto 80px; padding: 14px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 18px; overflow: auto; min-height: 420px;
+    }
+    .tree-zoom {
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+      display: flex; justify-content: center; min-width: max-content;
     }
 
-    .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+    /* Compact Lineage Nodes */
+    .tree, .tree ul {
+      display: flex; justify-content: center; list-style: none;
+      padding-top: 20px; position: relative;
+    }
+    .tree li {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 20px 8px 0; position: relative;
+    }
+    .tree li::before, .tree li::after {
+      content: ""; position: absolute; top: 0; right: 50%;
+      width: 50%; height: 20px; border-top: 2px solid var(--gold);
+    }
+    .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--gold); }
+    .tree li:only-child::before, .tree li:only-child::after { display: none; }
+    .tree li:only-child { padding-top: 0; }
+    .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+    .tree li:last-child::before { border-right: 2px solid var(--gold); border-radius: 0 8px 0 0; }
+    .tree li:first-child::after { border-radius: 8px 0 0 0; }
+    .tree ul::before {
+      content: ""; position: absolute; top: 0; left: 50%;
+      border-left: 2px solid var(--gold); width: 0; height: 20px;
     }
 
-    .stat-pill {
-      background: #fff;
-      border: 1px solid #d1fae5;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary);
+    .node-card {
+      width: 176px; background: var(--gold-soft);
+      border: 1.5px solid var(--gold); border-radius: 14px;
+      padding: 9px 10px; text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 61, 40, 0.08);
     }
+    .node-card.root {
+      width: 220px; background: linear-gradient(180deg, var(--green-dark), var(--green));
+      color: #fff; border-color: #e7c778;
+    }
+    .node-card.female { background: #fdf2f8; border-color: #db2777; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold); margin: 0 auto 5px; display: block;
+      background: var(--green-soft);
+    }
+    .node-name { font-size: 0.84rem; font-weight: 800; line-height: 1.25; }
+    .node-meta { font-size: 0.68rem; opacity: 0.85; margin-top: 2px; }
+    .node-actions {
+      display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 7px;
+    }
+    .node-actions .btn { padding: 4px 6px; font-size: 0.66rem; }
 
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-      align-items: center;
+    /* Directory Grid */
+    .grid-view {
+      max-width: 1200px; margin: 12px auto 80px; padding: 0 12px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px;
     }
-
-    .search-input {
-      flex: 1;
-      min-width: 180px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .breadcrumb {
-      background: #fff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .crumb-link {
-      color: var(--primary);
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .member-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 14px;
-      border: 2px solid #86efac;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
-    }
-
-    .member-card.female {
-      border-color: #f9a8d4;
-      background: #fffafc;
-    }
-
-    .member-card img {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary-light);
-      background: var(--primary-light);
-    }
-
-    .member-card.female img {
-      border-color: var(--female-bg);
-      background: var(--female-bg);
-    }
-
-    .member-name { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
-    .member-card.female .member-name { color: var(--female); }
-    .member-meta { font-size: 0.82rem; color: var(--muted); }
-    .member-badge {
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-    }
-    .member-card.female .member-badge {
-      background: var(--female-bg);
-      color: var(--female);
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 6px;
-      width: 100%;
-    }
-    .card-actions .btn {
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      border-radius: 8px;
+    .dir-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; display: flex; gap: 10px; align-items: center;
     }
 
     /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-      overflow-y: auto;
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90;
     }
-    .modal-backdrop.open { display: flex; }
-
+    .modal-bg.open { display: flex; }
     .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 480px;
-      border-radius: 18px;
-      padding: 20px;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .modal h3 { margin-bottom: 12px; color: var(--primary); }
-    .profile-photo {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--primary);
-      display: block;
-      margin: 0 auto 10px;
+      width: 100%; max-width: 460px; background: #fff; border-radius: 16px;
+      padding: 18px; max-height: 90vh; overflow-y: auto;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Splash Screen (Logo + 0 to 100%) -->
-  <div id="splashScreen" class="splash-screen">
-    <div class="hk-logo">HK</div>
-    <div class="splash-title">ایچ کے فیملی ٹری</div>
-    <div class="splash-sub">HK Family Tree — شجرہ نسب</div>
-    <div class="progress-wrap">
-      <div id="progressBar" class="progress-bar"></div>
-    </div>
-    <div id="progressText" class="progress-text">0%</div>
+  <!-- Splash -->
+  <div id="splash" class="splash">
+    <div class="hk-crest">HK</div>
+    <h1 style="font-size:1.35rem;">HK FAMILY TREE</h1>
+    <p style="font-size:0.84rem; opacity:0.85;">Lineage of Khasta Gul Baba</p>
+    <div class="bar-wrap"><div id="barFill" class="bar-fill"></div></div>
+    <div id="barPct" style="font-size:0.85rem; font-weight:700;">0%</div>
   </div>
 
-  <!-- 2. Get Started Screen -->
-  <div id="welcomeScreen" class="welcome-screen hidden">
-    <div class="welcome-card">
-      <div class="hk-logo">HK</div>
-      <h1 style="color: var(--primary); margin-bottom: 6px;">ایچ کے فیملی خاندان</h1>
-      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 22px;">
-        خستہ گل بابا اور ان کی تمام نسلوں کا مکمل شجرہ نسب، تصاویر اور تفصیلات
+  <!-- Welcome -->
+  <div id="welcome" class="auth-wrap hidden">
+    <div class="auth-card">
+      <div class="hk-crest" style="margin:0 auto 12px; background:var(--green-dark);">HK</div>
+      <h2 style="color:var(--green-dark); margin-bottom:6px;">HK Family Tree</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-bottom:18px;">
+        Hierarchical family chart of Khasta Gul Baba &amp; descendants with zoom, expand/collapse, and live member management.
       </p>
-      <button class="btn btn-primary btn-full" onclick="showScreen('loginScreen')">
-        Get Started — شروع کریں
-      </button>
+      <button class="btn btn-primary btn-full" onclick="showView('login')">Enter Lineage Portal</button>
     </div>
   </div>
 
-  <!-- 3. Login Screen -->
-  <div id="loginScreen" class="welcome-screen hidden">
-    <div class="login-card">
-      <h2 style="text-align:center; color:var(--primary); margin-bottom:4px;">لاگ ان کریں</h2>
-      <p style="text-align:center; color:var(--muted); font-size:0.85rem; margin-bottom:18px;">
-        اپنا رجسٹریشن نمبر اور پاسورڈ درج کریں
-      </p>
-      <div id="loginError" class="error-msg hidden"></div>
-      <form onsubmit="handleLogin(event)">
+  <!-- Login -->
+  <div id="login" class="auth-wrap hidden">
+    <div class="auth-card">
+      <h2 style="color:var(--green-dark); margin-bottom:4px;">Sign In</h2>
+      <p style="color:var(--muted); font-size:0.82rem; margin-bottom:14px;">Admin can add/edit/delete; Family is view-only.</p>
+      <div id="loginErr" class="error-box hidden"></div>
+      <form onsubmit="doLogin(event)">
         <div class="field">
-          <label>رجسٹریشن نمبر</label>
-          <input type="text" id="regNumber" placeholder="مثلاً: HK-2026" required />
+          <label>Registration ID</label>
+          <input id="regInput" required placeholder="ADMIN-01 or HK-2026" />
         </div>
         <div class="field">
-          <label>پاسورڈ</label>
-          <input type="password" id="regPassword" placeholder="پاسورڈ لکھیں" required />
+          <label>Passcode</label>
+          <input id="passInput" type="password" required placeholder="Enter passcode" />
         </div>
-        <button type="submit" class="btn btn-primary btn-full">داخل ہوں</button>
+        <button class="btn btn-primary btn-full" type="submit">Sign In</button>
       </form>
-      <div class="demo-hint">
-        <strong>ٹیسٹ لاگ ان:</strong><br />
-        • صرف دیکھنے کے لیے (خاندان): <b>HK-2026</b> / پاسورڈ: <b>1122</b><br />
-        • ایڈمن (ایڈ/ایڈٹ کرنے کے لیے): <b>ADMIN-01</b> / پاسورڈ: <b>1234</b>
+      <div style="margin-top:12px; font-size:0.76rem; color:var(--muted); background:var(--gold-soft); padding:9px; border-radius:10px;">
+        <b>Admin:</b> ADMIN-01 / 1234 &nbsp;|&nbsp; <b>Family:</b> HK-2026 / 1122
       </div>
     </div>
   </div>
 
-  <!-- 4. Main Dashboard -->
-  <div id="appScreen" class="hidden">
+  <!-- App -->
+  <div id="app" class="hidden">
     <header>
       <div class="brand">
-        <div class="brand-badge">HK</div>
+        <div class="brand-mark">HK</div>
         <div>
-          <div style="font-weight:800; font-size:1.05rem;">ایچ کے فیملی ٹری</div>
-          <div id="roleBadge" style="font-size:0.78rem; opacity:0.9;">خاندان ویو</div>
+          <div style="font-weight:800; font-size:0.98rem;">HK FAMILY TREE</div>
+          <div style="font-size:0.72rem; opacity:0.85;">Lineage of Khasta Gul Baba</div>
         </div>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button id="addMemberTopBtn" class="btn btn-secondary hidden" onclick="openAddModal('')">+ نیا فرد شامل کریں</button>
-        <button class="btn btn-secondary" onclick="exportBackup()">بیک اپ</button>
-        <button class="btn btn-danger" onclick="logout()">لاگ آؤٹ</button>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span id="rolePill" class="role-pill">VIEW ONLY</span>
+        <button id="topAddBtn" class="btn btn-gold hidden" onclick="openForm('')">+ Add Member</button>
+        <button class="btn btn-soft" onclick="exportJson()">Export</button>
+        <label id="importBtn" class="btn btn-soft hidden" style="cursor:pointer;">
+          Import <input type="file" accept=".json" hidden onchange="importJson(event)" />
+        </label>
+        <button class="btn btn-danger" onclick="logout()">Logout</button>
       </div>
     </header>
 
-    <div class="container">
-      <div class="stats-bar">
-        <div class="stat-pill" id="statTotal">کل افراد: 0</div>
-        <div class="stat-pill" id="statMale">لڑکے: 0</div>
-        <div class="stat-pill" id="statFemale">لڑکیاں: 0</div>
-      </div>
-
-      <div class="tabs">
-        <button id="tabBranches" class="tab-btn active" onclick="switchTab('branches')">
-          الگ الگ خاندان (شاخیں)
-        </button>
-        <button id="tabAll" class="tab-btn" onclick="switchTab('all')">
-          سب لوگ ایک جگہ (مکمل فہرست)
-        </button>
-      </div>
-
-      <div class="controls-bar">
-        <input type="text" id="searchInput" class="search-input" placeholder="نام، والد کا نام یا گاؤں تلاش کریں..." oninput="renderApp()" />
-        <label id="importLabel" class="btn btn-outline hidden" style="cursor:pointer;">
-          بیک اپ امپورٹ کریں
-          <input type="file" accept=".json" hidden onchange="importBackup(event)" />
-        </label>
-      </div>
-
-      <!-- Branch View -->
-      <div id="branchesView">
-        <div id="breadcrumb" class="breadcrumb"></div>
-        <div id="branchCards" class="cards-grid"></div>
-      </div>
-
-      <!-- All Members View -->
-      <div id="allView" class="hidden">
-        <div id="allCards" class="cards-grid"></div>
-      </div>
+    <div class="stats-strip">
+      <div class="stat-card"><div id="stTotal" class="stat-val">0</div><div class="stat-lbl">Total Members</div></div>
+      <div class="stat-card"><div id="stMale" class="stat-val">0</div><div class="stat-lbl">Males</div></div>
+      <div class="stat-card"><div id="stFemale" class="stat-val">0</div><div class="stat-lbl">Females</div></div>
+      <div class="stat-card"><div id="stGen" class="stat-val">0</div><div class="stat-lbl">Generations</div></div>
     </div>
+
+    <div class="toolbar">
+      <button id="tabTree" class="btn btn-primary" onclick="setMode('tree')">Tree Chart</button>
+      <button id="tabDir" class="btn btn-outline" onclick="setMode('dir')">Directory</button>
+      <input id="searchInput" class="search-box" placeholder="Search name, village, occupation, spouse..." oninput="render()" />
+      <button class="btn btn-soft" onclick="expandAll(true)">Expand All</button>
+      <button class="btn btn-soft" onclick="expandAll(false)">Collapse All</button>
+      <button class="btn btn-outline" onclick="zoomBy(-0.12)">-</button>
+      <span id="zoomLabel" style="font-size:0.78rem; font-weight:700; min-width:42px; text-align:center;">100%</span>
+      <button class="btn btn-outline" onclick="zoomBy(0.12)">+</button>
+      <button class="btn btn-soft" onclick="resetZoom()">Reset</button>
+    </div>
+
+    <div id="treeStage" class="tree-stage">
+      <div id="treeZoom" class="tree-zoom"></div>
+    </div>
+
+    <div id="dirStage" class="grid-view hidden"></div>
   </div>
 
   <!-- Profile Modal -->
-  <div id="profileModal" class="modal-backdrop" onclick="closeModal('profileModal')">
+  <div id="profileModal" class="modal-bg" onclick="closeModal('profileModal')">
     <div class="modal" onclick="event.stopPropagation()">
-      <img id="pImg" class="profile-photo" src="" alt="" />
-      <h3 id="pName" style="text-align:center; margin-bottom:4px;"></h3>
-      <div id="pMeta" style="text-align:center; color:var(--muted); font-size:0.88rem; margin-bottom:12px;"></div>
-      <div id="pDetails" style="font-size:0.9rem; line-height:1.9; background:#f9fafb; padding:12px; border-radius:10px; margin-bottom:14px;"></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-        <button class="btn btn-primary" id="pViewKidsBtn" onclick="viewKidsFromProfile()">اولاد دیکھیں</button>
-        <button class="btn btn-outline admin-only hidden" onclick="addChildFromProfile()">+ اولاد شامل کریں</button>
-        <button class="btn btn-secondary admin-only hidden" onclick="editFromProfile()">ترمیم کریں</button>
-        <button class="btn btn-danger admin-only hidden" onclick="deleteFromProfile()">حذف کریں</button>
-        <button class="btn btn-secondary" onclick="closeModal('profileModal')">بند کریں</button>
+      <img id="pAvatar" class="avatar" style="width:72px; height:72px;" />
+      <h3 id="pName" style="text-align:center; color:var(--green-dark);"></h3>
+      <div id="pSub" style="text-align:center; font-size:0.8rem; color:var(--muted); margin-bottom:10px;"></div>
+      <div id="pBody" style="background:var(--bg); padding:11px; border-radius:10px; font-size:0.84rem; line-height:1.75; margin-bottom:12px;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+        <button class="btn btn-gold admin-only hidden" onclick="addChildFromProfile()">+ Add Child</button>
+        <button class="btn btn-primary admin-only hidden" onclick="editFromProfile()">Edit</button>
+        <button class="btn btn-danger admin-only hidden" onclick="deleteFromProfile()">Delete</button>
+        <button class="btn btn-soft" onclick="closeModal('profileModal')">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Add / Edit Member Modal -->
-  <div id="formModal" class="modal-backdrop" onclick="closeModal('formModal')">
+  <!-- Add / Edit Modal -->
+  <div id="formModal" class="modal-bg" onclick="closeModal('formModal')">
     <div class="modal" onclick="event.stopPropagation()">
-      <h3 id="formModalTitle">نیا فرد شامل کریں</h3>
-      <form id="memberForm" onsubmit="saveMemberForm(event)">
-        <input type="hidden" id="mId" />
+      <h3 id="formTitle" style="color:var(--green-dark); margin-bottom:10px;">Add Family Member</h3>
+      <form onsubmit="saveMember(event)">
+        <input type="hidden" id="fId" />
+        <div class="field"><label>Full Name *</label><input id="fName" required placeholder="e.g., Tariq Khan" /></div>
         <div class="field">
-          <label>پورا نام *</label>
-          <input type="text" id="mName" required placeholder="مثلاً: محمد گل" />
+          <label>Gender</label>
+          <select id="fGender"><option value="male">Male</option><option value="female">Female</option></select>
         </div>
-        <div class="field">
-          <label>جنس</label>
-          <select id="mGender">
-            <option value="male">لڑکا (بیٹا)</option>
-            <option value="female">لڑکی (بیٹی)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>کس کے نیچے محفوظ کرنا ہے؟ (والد / سرپرست)</label>
-          <select id="mParent"></select>
-        </div>
-        <div class="field">
-          <label>تاریخ پیدائش / سال</label>
-          <input type="text" id="mDob" placeholder="مثلاً: 1965 یا 12-04-1995" />
-        </div>
-        <div class="field">
-          <label>شہر / گاؤں / پیشہ</label>
-          <input type="text" id="mLocation" placeholder="مثلاً: بنی گالہ" />
-        </div>
-        <div class="field">
-          <label>شریکِ حیات / سسرال (اگر شادی شدہ ہیں)</label>
-          <input type="text" id="mSpouse" placeholder="مثلاً: شوہر یا اہلیہ کا نام" />
-        </div>
-        <div class="field">
-          <label>تصویر اپلوڈ کریں</label>
-          <input type="file" id="mPhoto" accept="image/*" />
-        </div>
-        <div class="field">
-          <label>مزید تفصیل / نوٹس</label>
-          <textarea id="mNotes" rows="3" placeholder="مکمل تفصیل یہاں لکھیں..."></textarea>
-        </div>
+        <div class="field"><label>Parent / Guardian</label><select id="fParent"></select></div>
+        <div class="field"><label>Birth Year / Date</label><input id="fDob" placeholder="e.g., 1978" /></div>
+        <div class="field"><label>Village / City</label><input id="fLoc" placeholder="e.g., Bani Gala / Swabi" /></div>
+        <div class="field"><label>Occupation</label><input id="fJob" placeholder="e.g., Educator, Farmer, Engineer" /></div>
+        <div class="field"><label>Spouse</label><input id="fSpouse" placeholder="Spouse name" /></div>
+        <div class="field"><label>Photo</label><input id="fPhoto" type="file" accept="image/*" /></div>
+        <div class="field"><label>Notes</label><textarea id="fNotes" rows="2" placeholder="Family notes..."></textarea></div>
         <div style="display:flex; gap:8px;">
-          <button type="submit" class="btn btn-primary" style="flex:1;">محفوظ کریں</button>
-          <button type="button" class="btn btn-secondary" onclick="closeModal('formModal')">منسوخ کریں</button>
+          <button class="btn btn-primary" style="flex:1;" type="submit">Save to Tree</button>
+          <button class="btn btn-soft" type="button" onclick="closeModal('formModal')">Cancel</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "hk_family_tree_data_v1";
-    const DEFAULT_MALE = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="#dcfce7"/><circle cx="60" cy="44" r="22" fill="#15803d"/><path d="M22 108c4-22 20-34 38-34s34 12 38 34" fill="#15803d"/></svg>`);
-    const DEFAULT_FEMALE = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="#fce7f3"/><circle cx="60" cy="44" r="22" fill="#be185d"/><path d="M22 108c4-22 20-34 38-34s34 12 38 34" fill="#be185d"/></svg>`);
-
-    // Initial Seed Data (Khasta Gul Baba and his 4 sons)
-    const INITIAL_MEMBERS = [
-      { id: "khasta-gul", parentId: "", name: "خستہ گل بابا", gender: "male", dob: "بزرگِ خاندان", location: "", spouse: "", notes: "خاندان کے سب سے بڑے بزرگ۔", photo: "" },
-      { id: "muhammad-gul", parentId: "khasta-gul", name: "محمد گل", gender: "male", dob: "", location: "", spouse: "", notes: "خستہ گل بابا کے بیٹے", photo: "" },
-      { id: "islam-gul", parentId: "khasta-gul", name: "اسلام گل", gender: "male", dob: "", location: "", spouse: "", notes: "خستہ گل بابا کے بیٹے", photo: "" },
-      { id: "astab-gul", parentId: "khasta-gul", name: "استاب گل", gender: "male", dob: "", location: "", spouse: "", notes: "خستہ گل بابا کے بیٹے", photo: "" },
-      { id: "badshah-gul", parentId: "khasta-gul", name: "بادشاہ گل", gender: "male", dob: "", location: "", spouse: "", notes: "خستہ گل بابا کے سب سے چھوٹے بیٹے", photo: "" }
-    ];
-
-    // Login Credentials
+    const KEY = "hk_tree_pro_v1";
     const ACCOUNTS = [
       { reg: "ADMIN-01", pass: "1234", role: "admin" },
       { reg: "HK-2026", pass: "1122", role: "viewer" }
     ];
 
-    let members = loadMembers();
-    let currentUserRole = null;
-    let currentParentId = ""; // "" shows Khasta Gul Baba first
-    let currentTab = "branches";
-    let selectedProfileId = null;
+    const SEED = [
+      { id: "root", parentId: "", name: "Khasta Gul Baba", gender: "male", dob: "c. 1910", loc: "Swabi / Bani Gala", job: "Grand Patriarch", spouse: "Family Matriarch", notes: "Root ancestor of HK Family Tree.", photo: "" },
+      { id: "m-gul", parentId: "root", name: "Muhammad Gul", gender: "male", dob: "c. 1940", loc: "Bani Gala", job: "Landowner & Elder", spouse: "BiBi Ayesha", notes: "1st son — Branch A.", photo: "" },
+      { id: "i-gul", parentId: "root", name: "Islam Gul", gender: "male", dob: "c. 1944", loc: "Swabi", job: "Community Leader", spouse: "BiBi Zainab", notes: "2nd son — Branch B.", photo: "" },
+      { id: "a-gul", parentId: "root", name: "Astab Gul", gender: "male", dob: "c. 1948", loc: "Islamabad", job: "Civil Servant", spouse: "BiBi Ruqaiya", notes: "3rd son — Branch C.", photo: "" },
+      { id: "b-gul", parentId: "root", name: "Badshah Gul", gender: "male", dob: "c. 1952", loc: "Bani Gala, Islamabad", job: "Entrepreneur", spouse: "BiBi Khadija", notes: "4th son — Branch D.", photo: "" },
+      { id: "mg-1", parentId: "m-gul", name: "Liaqat Khan", gender: "male", dob: "1970", loc: "Bani Gala", job: "Senior Manager", spouse: "Sadia Bibi", notes: "Elder son of Muhammad Gul.", photo: "" },
+      { id: "mg-2", parentId: "m-gul", name: "Sheraz Khan", gender: "male", dob: "1976", loc: "Islamabad", job: "Contractor", spouse: "Hina Bibi", notes: "Active family coordinator.", photo: "" },
+      { id: "ig-1", parentId: "i-gul", name: "Farooq Khan", gender: "male", dob: "1974", loc: "Swabi", job: "Teacher", spouse: "Nadia Bibi", notes: "Branch B representative.", photo: "" },
+      { id: "ag-1", parentId: "a-gul", name: "Kamran Khan", gender: "male", dob: "1979", loc: "Rawalpindi", job: "Engineer", spouse: "Amna Bibi", notes: "Branch C representative.", photo: "" },
+      { id: "bg-1", parentId: "b-gul", name: "Hamza Khan", gender: "male", dob: "1998", loc: "Bani Gala, Islamabad", job: "Creator & Admin", spouse: "", notes: "Maintains HK Family Tree portal.", photo: "" },
+      { id: "bg-2", parentId: "b-gul", name: "Siraj Khan", gender: "male", dob: "2001", loc: "Bani Gala", job: "Student", spouse: "", notes: "Grandson of Badshah Gul.", photo: "" }
+    ];
 
-    function loadMembers() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try { return JSON.parse(saved); } catch (_) {}
-      }
-      return INITIAL_MEMBERS;
-    }
+    let members = JSON.parse(localStorage.getItem(KEY) || "null") || SEED;
+    let role = null;
+    let mode = "tree";
+    let zoom = 1;
+    let expanded = new Set(["root", "m-gul", "i-gul", "a-gul", "b-gul"]);
+    let selectedId = null;
 
-    function saveMembers() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
-    }
+    const save = () => localStorage.setItem(KEY, JSON.stringify(members));
+    const avatar = m => m.photo || (m.gender === "female"
+      ? "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#fce7f3"/><circle cx="40" cy="30" r="14" fill="#be185d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#be185d"/></svg>`)
+      : "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#dcfce7"/><circle cx="40" cy="30" r="14" fill="#15803d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#15803d"/></svg>`));
 
-    // 1. Splash Animation 0 -> 100%
-    (function runSplash() {
-      let pct = 0;
-      const bar = document.getElementById("progressBar");
-      const txt = document.getElementById("progressText");
-      const timer = setInterval(() => {
-        pct += 2;
-        if (pct >= 100) {
-          pct = 100;
-          bar.style.width = "100%";
-          txt.textContent = "100%";
-          clearInterval(timer);
-          setTimeout(() => showScreen("welcomeScreen"), 350);
-        } else {
-          bar.style.width = pct + "%";
-          txt.textContent = pct + "%";
-        }
-      }, 45);
+    // Splash
+    (function(){
+      let p = 0;
+      const t = setInterval(() => {
+        p += 4;
+        document.getElementById("barFill").style.width = p + "%";
+        document.getElementById("barPct").textContent = p + "%";
+        if (p >= 100) { clearInterval(t); setTimeout(() => showView("welcome"), 250); }
+      }, 30);
     })();
 
-    function showScreen(screenId) {
-      ["splashScreen", "welcomeScreen", "loginScreen", "appScreen"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== screenId);
-      });
+    function showView(id) {
+      ["splash", "welcome", "login", "app"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
     }
 
-    function handleLogin(e) {
+    function doLogin(e) {
       e.preventDefault();
-      const reg = document.getElementById("regNumber").value.trim().toUpperCase();
-      const pass = document.getElementById("regPassword").value.trim();
-      const errBox = document.getElementById("loginError");
-      const found = ACCOUNTS.find(a => a.reg === reg && a.pass === pass);
-      if (!found) {
-        errBox.textContent = "غلط رجسٹریشن نمبر یا پاسورڈ! دوبارہ کوشش کریں۔";
-        errBox.classList.remove("hidden");
+      const reg = document.getElementById("regInput").value.trim().toUpperCase();
+      const pass = document.getElementById("passInput").value.trim();
+      const acc = ACCOUNTS.find(a => a.reg === reg && a.pass === pass);
+      if (!acc) {
+        const err = document.getElementById("loginErr");
+        err.textContent = "Invalid Registration ID or Passcode.";
+        err.classList.remove("hidden");
         return;
       }
-      errBox.classList.add("hidden");
-      currentUserRole = found.role;
-      applyRoleUI();
-      showScreen("appScreen");
-      renderApp();
+      role = acc.role;
+      applyRole();
+      showView("app");
+      render();
     }
 
-    function logout() {
-      currentUserRole = null;
-      showScreen("loginScreen");
-    }
+    function logout() { role = null; showView("login"); }
 
-    function applyRoleUI() {
-      const isAdmin = currentUserRole === "admin";
-      document.getElementById("roleBadge").textContent = isAdmin ? "ایڈمن (ایڈٹ موڈ)" : "خاندان (صرف دیکھنے کے لیے)";
-      document.getElementById("addMemberTopBtn").classList.toggle("hidden", !isAdmin);
-      document.getElementById("importLabel").classList.toggle("hidden", !isAdmin);
+    function applyRole() {
+      const isAdmin = role === "admin";
+      document.getElementById("rolePill").textContent = isAdmin ? "ADMIN MODE" : "VIEW ONLY";
+      document.getElementById("topAddBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("importBtn").classList.toggle("hidden", !isAdmin);
       document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin));
     }
 
-    function switchTab(tab) {
-      currentTab = tab;
-      document.getElementById("tabBranches").classList.toggle("active", tab === "branches");
-      document.getElementById("tabAll").classList.toggle("active", tab === "all");
-      document.getElementById("branchesView").classList.toggle("hidden", tab !== "branches");
-      document.getElementById("allView").classList.toggle("hidden", tab !== "all");
-      renderApp();
+    function setMode(m) {
+      mode = m;
+      document.getElementById("treeStage").classList.toggle("hidden", m !== "tree");
+      document.getElementById("dirStage").classList.toggle("hidden", m !== "dir");
+      document.getElementById("tabTree").className = "btn " + (m === "tree" ? "btn-primary" : "btn-outline");
+      document.getElementById("tabDir").className = "btn " + (m === "dir" ? "btn-primary" : "btn-outline");
+      render();
     }
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    function zoomBy(d) {
+      zoom = Math.min(1.5, Math.max(0.55, +(zoom + d).toFixed(2)));
+      applyZoom();
+    }
+    function resetZoom() { zoom = 1; applyZoom(); }
+    function applyZoom() {
+      document.getElementById("treeZoom").style.transform = `scale(${zoom})`;
+      document.getElementById("zoomLabel").textContent = Math.round(zoom * 100) + "%";
     }
 
-    function getAvatar(m) {
-      if (m.photo) return m.photo;
-      return m.gender === "female" ? DEFAULT_FEMALE : DEFAULT_MALE;
+    function expandAll(open) {
+      expanded = open ? new Set(members.map(m => m.id)) : new Set(["root"]);
+      render();
+    }
+    function toggleNode(id) {
+      expanded.has(id) ? expanded.delete(id) : expanded.add(id);
+      render();
     }
 
-    function getChildrenCount(id) {
-      return members.filter(m => m.parentId === id).length;
+    function getDepth(id, seen = new Set()) {
+      if (seen.has(id)) return 1;
+      seen.add(id);
+      const kids = members.filter(m => m.parentId === id);
+      if (!kids.length) return 1;
+      return 1 + Math.max(...kids.map(k => getDepth(k.id, seen)));
     }
 
-    function getParentName(parentId) {
-      if (!parentId) return "بزرگِ خاندان";
-      const p = members.find(m => m.id === parentId);
-      return p ? p.name : "—";
+    function renderNode(m, isRoot = false) {
+      const kids = members.filter(x => x.parentId === m.id);
+      const isOpen = expanded.has(m.id);
+      const isAdmin = role === "admin";
+      const cls = isRoot ? "root" : (m.gender === "female" ? "female" : "");
+      const card = `
+        <div class="node-card ${cls}">
+          <img class="avatar" src="${avatar(m)}" alt="${m.name}" />
+          <div class="node-name">${m.name}</div>
+          <div class="node-meta">${m.job || (m.gender === "female" ? "Daughter" : "Son")} • ${kids.length} child</div>
+          <div class="node-meta">${m.loc || ""}</div>
+          <div class="node-actions">
+            <button class="btn btn-soft" onclick="openProfile('${m.id}')">Profile</button>
+            ${kids.length ? `<button class="btn btn-outline" onclick="toggleNode('${m.id}')">${isOpen ? "Hide" : "Tree"}</button>` : ""}
+            ${isAdmin ? `<button class="btn btn-gold" onclick="openForm('${m.id}')">+ Child</button>` : ""}
+          </div>
+        </div>
+      `;
+      if (!kids.length || !isOpen) return `<li>${card}</li>`;
+      return `<li>${card}<ul>${kids.map(k => renderNode(k, false)).join("")}</ul></li>`;
     }
 
-    function buildBreadcrumb() {
-      const path = [];
-      let cursor = currentParentId;
-      while (cursor) {
-        const node = members.find(m => m.id === cursor);
-        if (!node) break;
-        path.unshift(node);
-        cursor = node.parentId;
+    function render() {
+      document.getElementById("stTotal").textContent = members.length;
+      document.getElementById("stMale").textContent = members.filter(m => m.gender !== "female").length;
+      document.getElementById("stFemale").textContent = members.filter(m => m.gender === "female").length;
+      const roots = members.filter(m => !m.parentId);
+      document.getElementById("stGen").textContent = roots.length ? Math.max(...roots.map(r => getDepth(r.id))) : 0;
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (mode === "tree") {
+        const list = q
+          ? members.filter(m => [m.name, m.loc, m.job, m.spouse].join(" ").toLowerCase().includes(q))
+          : roots;
+        if (q) {
+          document.getElementById("treeZoom").innerHTML = `<div class="grid-view" style="margin:0;">${list.map(dirCard).join("")}</div>`;
+        } else {
+          document.getElementById("treeZoom").innerHTML = `<ul class="tree">${list.map(r => renderNode(r, true)).join("")}</ul>`;
+        }
+        applyZoom();
+      } else {
+        const list = members.filter(m => !q || [m.name, m.loc, m.job, m.spouse].join(" ").toLowerCase().includes(q));
+        document.getElementById("dirStage").innerHTML = list.map(dirCard).join("");
       }
-      let html = `<span class="crumb-link" onclick="openBranch('')">تمام بزرگ</span>`;
-      path.forEach(p => {
-        html += ` <span>←</span> <span class="crumb-link" onclick="openBranch('${p.id}')">${escapeHtml(p.name)}</span>`;
-      });
-      document.getElementById("breadcrumb").innerHTML = html;
     }
 
-    function openBranch(parentId) {
-      currentParentId = parentId;
-      document.getElementById("searchInput").value = "";
-      renderApp();
-    }
-
-    function renderCardHtml(m) {
-      const kids = getChildrenCount(m.id);
-      const genderLabel = m.gender === "female" ? "بیٹی" : "بیٹا";
-      const isAdmin = currentUserRole === "admin";
+    function dirCard(m) {
+      const parent = members.find(p => p.id === m.parentId);
       return `
-        <div class="member-card ${m.gender === "female" ? "female" : ""}">
-          <img src="${getAvatar(m)}" alt="${escapeHtml(m.name)}" />
-          <div class="member-name">${escapeHtml(m.name)}</div>
-          <div class="member-badge">${genderLabel} • اولاد: ${kids}</div>
-          <div class="member-meta">والد: ${escapeHtml(getParentName(m.parentId))}</div>
-          ${m.dob ? `<div class="member-meta">پیدائش: ${escapeHtml(m.dob)}</div>` : ""}
-          <div class="card-actions">
-            <button class="btn btn-primary" onclick="openProfile('${m.id}')">پروفائل</button>
-            <button class="btn btn-outline" onclick="openBranch('${m.id}')">اولاد (${kids})</button>
-            ${isAdmin ? `<button class="btn btn-secondary" onclick="openAddModal('${m.id}')">+ اولاد</button>` : ""}
+        <div class="dir-card">
+          <img class="avatar" style="margin:0;" src="${avatar(m)}" />
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:800; font-size:0.88rem; color:var(--green-dark);">${m.name}</div>
+            <div style="font-size:0.74rem; color:var(--muted);">Parent: ${parent ? parent.name : "Root"}</div>
+            <div style="font-size:0.72rem; color:var(--muted);">${m.loc || "—"} • ${m.job || "—"}</div>
+            <button class="btn btn-outline" style="margin-top:5px;" onclick="openProfile('${m.id}')">Open</button>
           </div>
         </div>
       `;
     }
 
-    function renderApp() {
-      // Stats
-      document.getElementById("statTotal").textContent = "کل افراد: " + members.length;
-      document.getElementById("statMale").textContent = "لڑکے: " + members.filter(m => m.gender !== "female").length;
-      document.getElementById("statFemale").textContent = "لڑکیاں: " + members.filter(m => m.gender === "female").length;
-
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      if (currentTab === "branches") {
-        buildBreadcrumb();
-        let list = members.filter(m => (m.parentId || "") === (currentParentId || ""));
-        if (q) {
-          list = members.filter(m =>
-            (m.name || "").toLowerCase().includes(q) ||
-            (m.location || "").toLowerCase().includes(q) ||
-            getParentName(m.parentId).toLowerCase().includes(q)
-          );
-        }
-        document.getElementById("branchCards").innerHTML = list.length
-          ? list.map(renderCardHtml).join("")
-          : `<div style="grid-column:1/-1; text-align:center; padding:30px; background:#fff; border-radius:14px; color:var(--muted);">اس کے نیچے ابھی کوئی اولاد درج نہیں کی گئی۔</div>`;
-      } else {
-        const list = members.filter(m =>
-          !q ||
-          (m.name || "").toLowerCase().includes(q) ||
-          (m.location || "").toLowerCase().includes(q) ||
-          getParentName(m.parentId).toLowerCase().includes(q)
-        );
-        document.getElementById("allCards").innerHTML = list.length
-          ? list.map(renderCardHtml).join("")
-          : `<div style="grid-column:1/-1; text-align:center; padding:30px; background:#fff; border-radius:14px; color:var(--muted);">کوئی ریکارڈ نہیں ملا۔</div>`;
-      }
-    }
-
     function openProfile(id) {
       const m = members.find(x => x.id === id);
       if (!m) return;
-      selectedProfileId = id;
-      document.getElementById("pImg").src = getAvatar(m);
+      selectedId = id;
+      const parent = members.find(p => p.id === m.parentId);
+      document.getElementById("pAvatar").src = avatar(m);
       document.getElementById("pName").textContent = m.name;
-      document.getElementById("pMeta").textContent = (m.gender === "female" ? "لڑکی / بیٹی" : "لڑکا / بیٹا") + " | اولاد: " + getChildrenCount(m.id);
-      document.getElementById("pDetails").innerHTML = `
-        <strong>والد / سرپرست:</strong> ${escapeHtml(getParentName(m.parentId))}<br>
-        <strong>پیدائش:</strong> ${escapeHtml(m.dob || "درج نہیں")}<br>
-        <strong>شہر / گاؤں:</strong> ${escapeHtml(m.location || "درج نہیں")}<br>
-        <strong>شریکِ حیات / سسرال:</strong> ${escapeHtml(m.spouse || "درج نہیں")}<br>
-        <strong>تفصیل:</strong> ${escapeHtml(m.notes || "کوئی اضافی تفصیل نہیں۔")}
+      document.getElementById("pSub").textContent = `${m.gender === "female" ? "Female" : "Male"} • ${m.dob || "Year N/A"}`;
+      document.getElementById("pBody").innerHTML = `
+        <b>Parent:</b> ${parent ? parent.name : "Root Ancestor"}<br>
+        <b>Location:</b> ${m.loc || "—"}<br>
+        <b>Occupation:</b> ${m.job || "—"}<br>
+        <b>Spouse:</b> ${m.spouse || "—"}<br>
+        <b>Notes:</b> ${m.notes || "—"}
       `;
-      applyRoleUI();
+      applyRole();
       document.getElementById("profileModal").classList.add("open");
     }
 
-    function viewKidsFromProfile() {
-      if (!selectedProfileId) return;
-      closeModal("profileModal");
-      currentTab = "branches";
-      document.getElementById("tabBranches").classList.add("active");
-      document.getElementById("tabAll").classList.remove("active");
-      document.getElementById("branchesView").classList.remove("hidden");
-      document.getElementById("allView").classList.add("hidden");
-      openBranch(selectedProfileId);
-    }
-
-    function populateParentSelect(excludeId, selectedParentId) {
-      const sel = document.getElementById("mParent");
-      sel.innerHTML = `<option value="">— سب سے اوپر (بزرگِ خاندان) —</option>`;
+    function fillParents(excludeId, selId) {
+      const s = document.getElementById("fParent");
+      s.innerHTML = `<option value="">Root / Top Level</option>`;
       members.filter(m => m.id !== excludeId).forEach(m => {
-        const opt = document.createElement("option");
-        opt.value = m.id;
-        opt.textContent = m.name + " (" + getParentName(m.parentId) + ")";
-        if (m.id === selectedParentId) opt.selected = true;
-        sel.appendChild(opt);
+        const o = document.createElement("option");
+        o.value = m.id; o.textContent = m.name;
+        if (m.id === selId) o.selected = true;
+        s.appendChild(o);
       });
     }
 
-    function openAddModal(parentId) {
-      document.getElementById("memberForm").reset();
-      document.getElementById("mId").value = "";
-      document.getElementById("formModalTitle").textContent = "نیا فرد شامل کریں";
-      populateParentSelect("", parentId);
+    function openForm(parentId) {
+      document.getElementById("fId").value = "";
+      ["fName","fDob","fLoc","fJob","fSpouse","fNotes","fPhoto"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("fGender").value = "male";
+      document.getElementById("formTitle").textContent = "Add Family Member";
+      fillParents("", parentId);
       document.getElementById("formModal").classList.add("open");
     }
 
-    function addChildFromProfile() {
-      const pid = selectedProfileId;
-      closeModal("profileModal");
-      openAddModal(pid);
-    }
+    function addChildFromProfile() { const pid = selectedId; closeModal("profileModal"); openForm(pid); }
 
     function editFromProfile() {
-      const m = members.find(x => x.id === selectedProfileId);
+      const m = members.find(x => x.id === selectedId);
       if (!m) return;
       closeModal("profileModal");
-      document.getElementById("mId").value = m.id;
-      document.getElementById("mName").value = m.name;
-      document.getElementById("mGender").value = m.gender || "male";
-      document.getElementById("mDob").value = m.dob || "";
-      document.getElementById("mLocation").value = m.location || "";
-      document.getElementById("mSpouse").value = m.spouse || "";
-      document.getElementById("mNotes").value = m.notes || "";
-      populateParentSelect(m.id, m.parentId || "");
-      document.getElementById("formModalTitle").textContent = "تفصیل میں ترمیم کریں";
+      document.getElementById("fId").value = m.id;
+      document.getElementById("fName").value = m.name;
+      document.getElementById("fGender").value = m.gender || "male";
+      document.getElementById("fDob").value = m.dob || "";
+      document.getElementById("fLoc").value = m.loc || "";
+      document.getElementById("fJob").value = m.job || "";
+      document.getElementById("fSpouse").value = m.spouse || "";
+      document.getElementById("fNotes").value = m.notes || "";
+      document.getElementById("formTitle").textContent = "Edit Member";
+      fillParents(m.id, m.parentId || "");
       document.getElementById("formModal").classList.add("open");
     }
 
     function deleteFromProfile() {
-      if (!selectedProfileId) return;
-      if (!confirm("کیا آپ واقعی اس فرد کو حذف کرنا چاہتے ہیں؟")) return;
-      members = members.filter(m => m.id !== selectedProfileId);
-      saveMembers();
-      closeModal("profileModal");
-      renderApp();
+      if (!selectedId || !confirm("Delete this member?")) return;
+      members = members.filter(m => m.id !== selectedId && m.parentId !== selectedId);
+      save(); closeModal("profileModal"); render();
     }
 
-    function readPhoto(file) {
-      return new Promise(resolve => {
-        if (!file) return resolve(null);
+    function readFile(file) {
+      return new Promise(res => {
+        if (!file) return res(null);
         const r = new FileReader();
-        r.onload = () => resolve(r.result);
+        r.onload = () => res(r.result);
         r.readAsDataURL(file);
       });
     }
 
-    async function saveMemberForm(e) {
+    async function saveMember(e) {
       e.preventDefault();
-      const id = document.getElementById("mId").value;
-      const existing = members.find(m => m.id === id);
-      const photoFile = document.getElementById("mPhoto").files[0];
-      const uploadedPhoto = await readPhoto(photoFile);
-
+      const id = document.getElementById("fId").value;
+      const old = members.find(m => m.id === id);
+      const uploaded = await readFile(document.getElementById("fPhoto").files[0]);
       const rec = {
         id: id || "m-" + Date.now(),
-        parentId: document.getElementById("mParent").value,
-        name: document.getElementById("mName").value.trim(),
-        gender: document.getElementById("mGender").value,
-        dob: document.getElementById("mDob").value.trim(),
-        location: document.getElementById("mLocation").value.trim(),
-        spouse: document.getElementById("mSpouse").value.trim(),
-        notes: document.getElementById("mNotes").value.trim(),
-        photo: uploadedPhoto || (existing ? existing.photo : "")
+        parentId: document.getElementById("fParent").value,
+        name: document.getElementById("fName").value.trim(),
+        gender: document.getElementById("fGender").value,
+        dob: document.getElementById("fDob").value.trim(),
+        loc: document.getElementById("fLoc").value.trim(),
+        job: document.getElementById("fJob").value.trim(),
+        spouse: document.getElementById("fSpouse").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        photo: uploaded || (old ? old.photo : "")
       };
-
-      if (id) {
-        members = members.map(m => (m.id === id ? rec : m));
-      } else {
-        members.push(rec);
-      }
-      saveMembers();
-      closeModal("formModal");
-      renderApp();
+      members = id ? members.map(m => m.id === id ? rec : m) : [...members, rec];
+      expanded.add(rec.parentId || rec.id);
+      save(); closeModal("formModal"); render();
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(members, null, 2)], { type: "application/json" });
+    function exportJson() {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "hk-family-tree-backup.json";
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(members, null, 2)], { type: "application/json" }));
+      a.download = "hk-family-tree.json";
       a.click();
     }
 
-    function importBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
+    function importJson(e) {
+      const f = e.target.files[0];
+      if (!f) return;
       const r = new FileReader();
       r.onload = () => {
         try {
-          const parsed = JSON.parse(r.result);
-          if (!Array.isArray(parsed)) throw new Error();
-          members = parsed;
-          saveMembers();
-          renderApp();
-          alert("بیک اپ کامیابی سے امپورٹ ہو گیا!");
-        } catch {
-          alert("درست JSON بیک اپ فائل منتخب کریں۔");
-        }
+          const data = JSON.parse(r.result);
+          if (!Array.isArray(data)) throw new Error();
+          members = data; save(); render();
+        } catch { alert("Invalid JSON file."); }
       };
-      r.readAsText(file);
+      r.readAsText(f);
     }
   </script>
 </body>
