@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK Family Tree — Lineage of Khasta Gul Baba</title>
+  <title>HK Family Tree — Executive Lineage Portal</title>
   <style>
     :root {
-      --bg: #f6f4ec;
+      --bg: #f3f6f4;
       --surface: #ffffff;
-      --green-dark: #0f3d28;
-      --green: #165b3b;
-      --green-soft: #e6f2ec;
-      --gold: #b88b2a;
-      --gold-soft: #fbf5e6;
-      --text: #1c2420;
-      --muted: #5c6b63;
-      --border: #dfd6be;
+      --green-dark: #0b3321;
+      --green: #145335;
+      --green-light: #e8f3ed;
+      --gold: #c2922c;
+      --gold-soft: #fcf7eb;
+      --text: #16211c;
+      --muted: #5a6b62;
+      --border: #d9e2dc;
       --danger: #b91c1c;
+      --shadow: 0 10px 26px rgba(11, 51, 33, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,118 +29,140 @@
     }
     .hidden { display: none !important; }
 
+    /* Splash */
     .splash {
       position: fixed; inset: 0; z-index: 200;
-      background: radial-gradient(circle at top, #1f6f49, var(--green-dark));
+      background: radial-gradient(circle at top, #1d6b45, var(--green-dark));
       color: #fff; display: flex; flex-direction: column;
       align-items: center; justify-content: center; padding: 24px; text-align: center;
     }
     .hk-crest {
-      width: 82px; height: 82px; border-radius: 22px;
-      border: 2px solid #e7c778; background: rgba(255,255,255,0.08);
-      display: grid; place-items: center; font-size: 1.9rem; font-weight: 800;
-      color: #f6df9e; margin-bottom: 14px;
+      width: 84px; height: 84px; border-radius: 22px;
+      border: 2px solid #ecd086; background: rgba(255,255,255,0.09);
+      display: grid; place-items: center; font-size: 2rem; font-weight: 900;
+      color: #f8e4a8; margin-bottom: 14px; letter-spacing: 1px;
     }
     .bar-wrap {
       width: 240px; height: 8px; border-radius: 999px;
       background: rgba(255,255,255,0.2); overflow: hidden; margin: 14px 0 8px;
     }
     .bar-fill {
-      height: 100%; width: 0%; background: linear-gradient(90deg, #e7c778, #86efac);
+      height: 100%; width: 0%; background: linear-gradient(90deg, #ecd086, #86efac);
       transition: width 0.08s linear;
     }
 
+    /* Auth */
     .auth-wrap {
       min-height: 100vh; display: grid; place-items: center; padding: 18px;
-      background: linear-gradient(180deg, #e9f2ed, var(--bg));
+      background: linear-gradient(180deg, #e5f1ea, var(--bg));
     }
     .auth-card {
-      width: 100%; max-width: 400px; background: var(--surface);
-      border: 1.5px solid var(--border); border-radius: 20px; padding: 26px 22px;
-      box-shadow: 0 14px 34px rgba(15, 61, 40, 0.1); text-align: center;
+      width: 100%; max-width: 410px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 22px; padding: 28px 24px;
+      box-shadow: var(--shadow); text-align: center;
     }
-    .field { text-align: left; margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.77rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field { text-align: left; margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 11px; border-radius: 10px;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid #cbd5e1; font-size: 0.88rem; font-family: inherit;
+      background: #fff;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(20, 83, 53, 0.12);
     }
     .error-box {
       background: #fee2e2; color: var(--danger); font-size: 0.82rem;
       padding: 8px 10px; border-radius: 8px; margin-bottom: 10px;
     }
 
+    /* Top Header */
     header {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky; top: 0; z-index: 50;
       background: linear-gradient(135deg, var(--green-dark), var(--green));
-      color: #fff; border-bottom: 2px solid var(--gold);
-      padding: 10px 14px; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 8px;
+      color: #fff; border-bottom: 3px solid var(--gold);
+      padding: 12px 16px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 6px 18px rgba(11, 51, 33, 0.16);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 10px;
-      border: 1.5px solid #e7c778; display: grid; place-items: center;
-      font-weight: 800; color: #f6df9e; font-size: 0.95rem;
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1.5px solid #ecd086; display: grid; place-items: center;
+      font-weight: 900; color: #f8e4a8; font-size: 1rem;
     }
     .role-pill {
-      background: var(--gold); color: #161616; font-size: 0.72rem;
-      font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--gold); color: #161616; font-size: 0.7rem;
+      font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.4px;
     }
 
+    /* Buttons */
     .btn {
-      border: none; border-radius: 8px; padding: 6px 10px;
-      font-size: 0.76rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
+      border: none; border-radius: 9px; padding: 7px 12px;
+      font-size: 0.77rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: transform 0.08s ease, opacity 0.12s ease;
     }
+    .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--green); color: #fff; }
     .btn-gold { background: var(--gold); color: #fff; }
     .btn-outline { background: #fff; color: var(--green); border: 1px solid var(--green); }
-    .btn-soft { background: #eef2f0; color: var(--text); }
+    .btn-soft { background: #edf2ef; color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-full { width: 100%; justify-content: center; padding: 11px; font-size: 0.92rem; }
 
-    .toolbar {
-      max-width: 1220px; margin: 12px auto 0; padding: 0 12px;
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    }
-    .search-box {
-      flex: 1; min-width: 200px; padding: 8px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #fff; font-size: 0.86rem;
-    }
+    /* Stats Dashboard Boxes */
     .stats-strip {
-      max-width: 1220px; margin: 10px auto 0; padding: 0 12px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px;
+      max-width: 1260px; margin: 14px auto 0; padding: 0 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px;
     }
     .stat-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 10px; text-align: center;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; box-shadow: 0 4px 12px rgba(11, 51, 33, 0.04);
+      display: flex; flex-direction: column; gap: 2px;
+      border-top: 3px solid var(--gold);
     }
-    .stat-val { font-size: 1.05rem; font-weight: 800; color: var(--green-dark); }
-    .stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--green-dark); }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
 
+    /* Toolbar */
+    .toolbar {
+      max-width: 1260px; margin: 12px auto 0; padding: 10px 14px;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      box-shadow: 0 4px 12px rgba(11, 51, 33, 0.04);
+    }
+    .toolbar-wrap { max-width: 1260px; margin: 0 auto; padding: 0 14px; }
+    .search-box {
+      flex: 1; min-width: 210px; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #f9fbfa; font-size: 0.86rem;
+    }
+
+    /* Zoom ONLY inside treeStage */
     .tree-stage {
-      max-width: 1220px; margin: 12px auto 80px; padding: 14px;
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 18px; overflow: auto; min-height: 420px;
+      max-width: 1260px; margin: 12px auto 80px; padding: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: auto; min-height: 460px;
+      box-shadow: var(--shadow);
     }
     .tree-zoom {
       transform-origin: top center;
-      transition: transform 0.15s ease;
-      display: flex; justify-content: center; min-width: max-content;
+      transition: transform 0.14s ease;
+      display: inline-flex; justify-content: center; min-width: 100%;
     }
 
     .tree, .tree ul {
       display: flex; justify-content: center; list-style: none;
-      padding-top: 20px; position: relative;
+      padding-top: 22px; position: relative;
     }
     .tree li {
       display: flex; flex-direction: column; align-items: center;
-      padding: 20px 8px 0; position: relative;
+      padding: 22px 10px 0; position: relative;
     }
     .tree li::before, .tree li::after {
       content: ""; position: absolute; top: 0; right: 50%;
-      width: 50%; height: 20px; border-top: 2px solid var(--gold);
+      width: 50%; height: 22px; border-top: 2px solid var(--gold);
     }
     .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--gold); }
     .tree li:only-child::before, .tree li:only-child::after { display: none; }
@@ -149,52 +172,85 @@
     .tree li:first-child::after { border-radius: 8px 0 0 0; }
     .tree ul::before {
       content: ""; position: absolute; top: 0; left: 50%;
-      border-left: 2px solid var(--gold); width: 0; height: 20px;
+      border-left: 2px solid var(--gold); width: 0; height: 22px;
     }
 
+    /* Executive Boxed Member Cards */
     .node-card {
-      width: 192px; background: var(--gold-soft);
-      border: 1.5px solid var(--gold); border-radius: 14px;
-      padding: 9px 10px; text-align: center;
-      box-shadow: 0 4px 12px rgba(15, 61, 40, 0.08);
+      width: 214px; background: #fff;
+      border: 1.5px solid var(--border); border-top: 4px solid var(--gold);
+      border-radius: 16px; padding: 12px 11px; text-align: center;
+      box-shadow: 0 8px 20px rgba(11, 51, 33, 0.08);
     }
     .node-card.root {
-      width: 232px; background: linear-gradient(180deg, var(--green-dark), var(--green));
-      color: #fff; border-color: #e7c778;
+      width: 248px; background: linear-gradient(180deg, var(--green-dark), var(--green));
+      color: #fff; border-color: #ecd086; border-top-color: #ecd086;
     }
-    .node-card.female { background: #fdf2f8; border-color: #db2777; }
+    .node-card.female { border-top-color: #db2777; background: #fff9fc; }
     .avatar {
-      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--gold); margin: 0 auto 5px; display: block;
-      background: var(--green-soft);
+      width: 58px; height: 58px; border-radius: 50%; object-fit: cover;
+      border: 2.5px solid var(--gold); margin: 0 auto 7px; display: block;
+      background: var(--green-light);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
     }
-    .node-name { font-size: 0.84rem; font-weight: 800; line-height: 1.25; }
-    .node-meta { font-size: 0.67rem; opacity: 0.88; margin-top: 2px; }
+    .node-name { font-size: 0.9rem; font-weight: 800; line-height: 1.25; }
+    .info-boxes {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+      margin-top: 8px; text-align: left;
+    }
+    .mini-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 6px; font-size: 0.65rem;
+      color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .node-card.root .mini-box {
+      background: rgba(255,255,255,0.12); border-color: rgba(236, 208, 134, 0.35);
+      color: #fff;
+    }
+    .mini-lbl { display: block; font-size: 0.56rem; font-weight: 700; opacity: 0.7; text-transform: uppercase; }
     .node-actions {
-      display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 7px;
+      display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 9px;
     }
-    .node-actions .btn { padding: 3px 6px; font-size: 0.64rem; }
+    .node-actions .btn { padding: 4px 7px; font-size: 0.65rem; }
 
+    /* Directory Grid */
     .grid-view {
-      max-width: 1220px; margin: 12px auto 80px; padding: 0 12px;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px;
+      max-width: 1260px; margin: 12px auto 80px; padding: 0 14px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px;
     }
     .dir-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; display: flex; gap: 10px; align-items: flex-start;
+      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--green);
+      border-radius: 16px; padding: 13px; display: flex; gap: 12px; align-items: flex-start;
+      box-shadow: 0 5px 14px rgba(11, 51, 33, 0.05);
     }
 
+    /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      position: fixed; inset: 0; background: rgba(7, 25, 17, 0.6);
       display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 500px; background: #fff; border-radius: 16px;
-      padding: 18px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 530px; background: #fff; border-radius: 18px;
+      padding: 20px; max-height: 92vh; overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .detail-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+    }
+    .detail-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; font-size: 0.82rem;
+    }
+    .detail-box.full { grid-column: 1 / -1; }
+    .detail-box small {
+      display: block; font-size: 0.66rem; font-weight: 800;
+      color: var(--muted); text-transform: uppercase; margin-bottom: 2px;
     }
 
-    /* Printable PDF Area */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+    .form-grid .full { grid-column: 1 / -1; }
+
     #printSheet { display: none; }
     @media print {
       body * { visibility: hidden; }
@@ -210,10 +266,10 @@
 
   <div id="splash" class="splash">
     <div class="hk-crest">HK</div>
-    <h1 style="font-size:1.35rem;">HK FAMILY TREE</h1>
-    <p style="font-size:0.84rem; opacity:0.85;">Lineage of Khasta Gul Baba</p>
+    <h1 style="font-size:1.45rem;">HK FAMILY TREE</h1>
+    <p style="font-size:0.86rem; opacity:0.85;">Executive Lineage of Khasta Gul Baba</p>
     <div class="bar-wrap"><div id="barFill" class="bar-fill"></div></div>
-    <div id="barPct" style="font-size:0.85rem; font-weight:700;">0%</div>
+    <div id="barPct" style="font-size:0.86rem; font-weight:700;">0%</div>
   </div>
 
   <div id="welcome" class="auth-wrap hidden">
@@ -221,7 +277,7 @@
       <div class="hk-crest" style="margin:0 auto 12px; background:var(--green-dark);">HK</div>
       <h2 style="color:var(--green-dark); margin-bottom:6px;">HK Family Tree</h2>
       <p style="color:var(--muted); font-size:0.86rem; margin-bottom:18px;">
-        View, Edit, Delete, PDF Export, birth &amp; death records, wives, sisters, children counts, and 1%–200% zoom.
+        Executive family portal with structured member boxes, permanent photos, residence records, auto-updating stats, and 1%–200% tree zoom.
       </p>
       <button class="btn btn-primary btn-full" onclick="showView('login')">Enter Lineage Portal</button>
     </div>
@@ -229,8 +285,8 @@
 
   <div id="login" class="auth-wrap hidden">
     <div class="auth-card">
-      <h2 style="color:var(--green-dark); margin-bottom:4px;">Sign In</h2>
-      <p style="color:var(--muted); font-size:0.82rem; margin-bottom:14px;">Stay signed in until you click Logout.</p>
+      <h2 style="color:var(--green-dark); margin-bottom:4px;">Secure Sign In</h2>
+      <p style="color:var(--muted); font-size:0.82rem; margin-bottom:14px;">Your login stays locked in until you click Logout.</p>
       <div id="loginErr" class="error-box hidden"></div>
       <form onsubmit="doLogin(event)">
         <div class="field">
@@ -243,7 +299,7 @@
         </div>
         <button class="btn btn-primary btn-full" type="submit">Sign In</button>
       </form>
-      <div style="margin-top:12px; font-size:0.76rem; color:var(--muted); background:var(--gold-soft); padding:9px; border-radius:10px;">
+      <div style="margin-top:12px; font-size:0.76rem; color:var(--muted); background:var(--gold-soft); padding:9px; border-radius:10px; border:1px solid #eadcb8;">
         <b>Admin:</b> ADMIN-01 / 1234 &nbsp;|&nbsp; <b>Family:</b> HK-2026 / 1122
       </div>
     </div>
@@ -254,7 +310,7 @@
       <div class="brand">
         <div class="brand-mark">HK</div>
         <div>
-          <div style="font-weight:800; font-size:0.98rem;">HK FAMILY TREE</div>
+          <div style="font-weight:900; font-size:1rem; letter-spacing:0.3px;">HK FAMILY TREE</div>
           <div id="sessionInfo" style="font-size:0.72rem; opacity:0.88;">Lineage of Khasta Gul Baba</div>
         </div>
       </div>
@@ -277,18 +333,20 @@
       <div class="stat-card"><div id="stGen" class="stat-val">0</div><div class="stat-lbl">Generations</div></div>
     </div>
 
-    <div class="toolbar">
-      <button id="tabTree" class="btn btn-primary" onclick="setMode('tree')">Tree Chart</button>
-      <button id="tabDir" class="btn btn-outline" onclick="setMode('dir')">Directory</button>
-      <input id="searchInput" class="search-box" placeholder="Search name, wife, sister, village, job..." oninput="render()" />
-      <button class="btn btn-soft" onclick="expandAll(true)">Expand All</button>
-      <button class="btn btn-soft" onclick="expandAll(false)">Collapse All</button>
-      <button class="btn btn-outline" onclick="zoomBy(-0.1)">-</button>
-      <input id="zoomSlider" type="range" min="1" max="200" value="100" oninput="setZoom(this.value / 100)" style="width:90px; accent-color:var(--green);" />
-      <span id="zoomLabel" style="font-size:0.78rem; font-weight:700; min-width:44px; text-align:center;">100%</span>
-      <button class="btn btn-outline" onclick="zoomBy(0.1)">+</button>
-      <button class="btn btn-soft" onclick="setZoom(0.01)">1%</button>
-      <button class="btn btn-soft" onclick="resetZoom()">Reset</button>
+    <div class="toolbar-wrap">
+      <div class="toolbar">
+        <button id="tabTree" class="btn btn-primary" onclick="setMode('tree')">Tree Chart</button>
+        <button id="tabDir" class="btn btn-outline" onclick="setMode('dir')">Directory</button>
+        <input id="searchInput" class="search-box" placeholder="Search name, residence, wife, sister, phone, job..." oninput="render()" />
+        <button class="btn btn-soft" onclick="expandAll(true)">Expand All</button>
+        <button class="btn btn-soft" onclick="expandAll(false)">Collapse All</button>
+        <button class="btn btn-outline" onclick="zoomBy(-0.1)">-</button>
+        <input id="zoomSlider" type="range" min="1" max="200" value="100" oninput="setZoom(this.value / 100)" style="width:92px; accent-color:var(--green);" />
+        <span id="zoomLabel" style="font-size:0.78rem; font-weight:800; min-width:44px; text-align:center;">100%</span>
+        <button class="btn btn-outline" onclick="zoomBy(0.1)">+</button>
+        <button class="btn btn-soft" onclick="setZoom(0.01)">1%</button>
+        <button class="btn btn-soft" onclick="resetZoom()">Reset</button>
+      </div>
     </div>
 
     <div id="treeStage" class="tree-stage">
@@ -301,10 +359,12 @@
   <!-- Profile / View Modal -->
   <div id="profileModal" class="modal-bg" onclick="closeModal('profileModal')">
     <div class="modal" onclick="event.stopPropagation()">
-      <img id="pAvatar" class="avatar" style="width:78px; height:78px;" />
-      <h3 id="pName" style="text-align:center; color:var(--green-dark);"></h3>
-      <div id="pSub" style="text-align:center; font-size:0.8rem; color:var(--muted); margin-bottom:10px;"></div>
-      <div id="pBody" style="background:var(--bg); padding:12px; border-radius:10px; font-size:0.84rem; line-height:1.85; margin-bottom:12px;"></div>
+      <div style="text-align:center; margin-bottom:12px;">
+        <img id="pAvatar" class="avatar" style="width:88px; height:88px;" />
+        <h3 id="pName" style="color:var(--green-dark); font-size:1.2rem;"></h3>
+        <div id="pSub" style="font-size:0.8rem; color:var(--muted);"></div>
+      </div>
+      <div id="pBody" class="detail-grid"></div>
       <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
         <button class="btn btn-gold" onclick="exportProfilePdf()">Save PDF</button>
         <button class="btn btn-gold admin-only hidden" onclick="addChildFromProfile()">+ Add Child</button>
@@ -318,36 +378,38 @@
   <!-- Add / Edit Modal -->
   <div id="formModal" class="modal-bg" onclick="closeModal('formModal')">
     <div class="modal" onclick="event.stopPropagation()">
-      <h3 id="formTitle" style="color:var(--green-dark); margin-bottom:10px;">Add Family Member</h3>
+      <h3 id="formTitle" style="color:var(--green-dark); margin-bottom:12px;">Add Family Member</h3>
       <form onsubmit="saveMember(event)">
         <input type="hidden" id="fId" />
-        <div class="field"><label>Full Name *</label><input id="fName" required placeholder="e.g., Liaqat Khan" /></div>
-        <div class="field">
-          <label>Gender</label>
-          <select id="fGender">
-            <option value="male">Male (Son / Father)</option>
-            <option value="female">Female (Daughter / Mother)</option>
-          </select>
+        <div class="form-grid">
+          <div class="field full"><label>Full Name *</label><input id="fName" required placeholder="e.g., Tariq Khan" /></div>
+          <div class="field">
+            <label>Gender</label>
+            <select id="fGender">
+              <option value="male">Male (Son / Father)</option>
+              <option value="female">Female (Daughter / Mother)</option>
+            </select>
+          </div>
+          <div class="field"><label>Parent / Father</label><select id="fParent"></select></div>
+          <div class="field full"><label>Where They Live (Village / City) *</label><input id="fLoc" required placeholder="e.g., Bani Gala, Islamabad / Swabi" /></div>
+          <div class="field"><label>Birth Date / Year</label><input id="fDob" placeholder="e.g., 1995-04-10" /></div>
+          <div class="field">
+            <label>Life Status</label>
+            <select id="fStatus" onchange="toggleDeathField()">
+              <option value="Alive">Alive</option>
+              <option value="Late (Marhoom)">Late (Marhoom)</option>
+            </select>
+          </div>
+          <div id="deathWrap" class="field full hidden"><label>Date of Passing (Wafat)</label><input id="fDod" placeholder="e.g., 2020-03-18" /></div>
+          <div class="field"><label>Wife / Wives</label><input id="fWives" placeholder="e.g., Wife 1, Wife 2" /></div>
+          <div class="field"><label>Sisters</label><input id="fSisters" placeholder="e.g., Sister 1, Sister 2" /></div>
+          <div class="field"><label>Occupation</label><input id="fJob" placeholder="e.g., Engineer, Elder" /></div>
+          <div class="field"><label>Phone / Contact</label><input id="fPhone" placeholder="e.g., +92 300 0000000" /></div>
+          <div class="field"><label>Member Photo</label><input id="fPhoto" type="file" accept="image/*" /></div>
+          <div class="field"><label>Wife Photo (Optional)</label><input id="fWifePhoto" type="file" accept="image/*" /></div>
+          <div class="field full"><label>Life Story / Notes</label><textarea id="fNotes" rows="2" placeholder="Important family notes..."></textarea></div>
         </div>
-        <div class="field"><label>Parent / Father</label><select id="fParent"></select></div>
-        <div class="field"><label>Birth Date / Birthday</label><input id="fDob" placeholder="e.g., 1975-05-12 or 1975" /></div>
-        <div class="field">
-          <label>Life Status</label>
-          <select id="fStatus" onchange="toggleDeathField()">
-            <option value="Alive">Alive</option>
-            <option value="Late (Marhoom)">Late (Marhoom)</option>
-          </select>
-        </div>
-        <div id="deathWrap" class="field hidden"><label>Date of Passing (Wafat)</label><input id="fDod" placeholder="e.g., 2020-03-18 or 2020" /></div>
-        <div class="field"><label>Wife / Wives (Spouse Names)</label><input id="fWives" placeholder="e.g., Wife 1, Wife 2" /></div>
-        <div class="field"><label>Sisters (Names / Notes)</label><input id="fSisters" placeholder="e.g., Sister 1, Sister 2" /></div>
-        <div class="field"><label>Village / City</label><input id="fLoc" placeholder="e.g., Bani Gala / Swabi" /></div>
-        <div class="field"><label>Occupation</label><input id="fJob" placeholder="e.g., Educator, Farmer, Engineer" /></div>
-        <div class="field"><label>Phone / Contact</label><input id="fPhone" placeholder="e.g., +92 300 0000000" /></div>
-        <div class="field"><label>Member Photo</label><input id="fPhoto" type="file" accept="image/*" /></div>
-        <div class="field"><label>Wife Photo (Optional)</label><input id="fWifePhoto" type="file" accept="image/*" /></div>
-        <div class="field"><label>Life Story / Notes</label><textarea id="fNotes" rows="2" placeholder="Important life events, remarks..."></textarea></div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:8px; margin-top:6px;">
           <button class="btn btn-primary" style="flex:1;" type="submit">Save Permanently</button>
           <button class="btn btn-soft" type="button" onclick="closeModal('formModal')">Cancel</button>
         </div>
@@ -358,7 +420,7 @@
   <div id="printSheet"></div>
 
   <script>
-    const DATA_KEY = "hk_tree_permanent_v2";
+    const DATA_KEY = "hk_tree_permanent_v5";
     const SESSION_KEY = "hk_tree_session_v1";
     const ACCOUNTS = [
       { reg: "ADMIN-01", pass: "1234", role: "admin" },
@@ -373,39 +435,82 @@
       { id: "b-gul", parentId: "root", name: "Badshah Gul", gender: "male", dob: "c. 1952", dod: "", status: "Late (Marhoom)", wives: "BiBi Khadija", sisters: "", loc: "Bani Gala, Islamabad", job: "Entrepreneur", phone: "", notes: "4th son of Khasta Gul Baba.", photo: "", wifePhoto: "" },
       { id: "mg-1", parentId: "m-gul", name: "Liaqat Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
       { id: "mg-2", parentId: "m-gul", name: "Sharafat Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
-      { id: "mg-3", parentId: "m-gul", name: "Silsilat Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
-      { id: "mg-4", parentId: "m-gul", name: "Sar Daraz Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" }
+      { id: "mg-3", parentId: "m-gul", name: "Silsilat Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "Swabi", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
+      { id: "mg-4", parentId: "m-gul", name: "Sar Daraz Khan", gender: "male", dob: "", dod: "", status: "Alive", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" }
     ];
 
-    function loadMembers() {
-      const raw = localStorage.getItem(DATA_KEY);
-      if (raw !== null) {
-        try {
+    function idbSet(list) {
+      if (!("indexedDB" in window)) return;
+      const req = indexedDB.open("hk_family_db", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("store");
+      req.onsuccess = () => {
+        const tx = req.result.transaction("store", "readwrite");
+        tx.objectStore("store").put(list, "members");
+      };
+    }
+
+    function idbGet() {
+      return new Promise(res => {
+        if (!("indexedDB" in window)) return res(null);
+        const req = indexedDB.open("hk_family_db", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("store");
+        req.onsuccess = () => {
+          const tx = req.result.transaction("store", "readonly");
+          const g = tx.objectStore("store").get("members");
+          g.onsuccess = () => res(Array.isArray(g.result) ? g.result : null);
+          g.onerror = () => res(null);
+        };
+        req.onerror = () => res(null);
+      });
+    }
+
+    function loadMembersSync() {
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        if (raw !== null) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
-        } catch (_) {}
-      }
-      localStorage.setItem(DATA_KEY, JSON.stringify(SEED));
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
       return SEED.slice();
     }
 
-    let members = loadMembers();
+    let members = loadMembersSync();
     let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
     let mode = "tree";
     let zoom = 1;
-    let expanded = new Set(["root", "m-gul", "i-gul", "a-gul", "b-gul"]);
+    let expanded = new Set(["root", "m-gul", "i-gul", "a-gul", "b-gul", "mg-1", "mg-2", "mg-3", "mg-4"]);
     let selectedId = null;
 
-    const saveMembers = () => localStorage.setItem(DATA_KEY, JSON.stringify(members));
+    function saveMembersSafe() {
+      let lsOk = false;
+      try {
+        localStorage.setItem(DATA_KEY, JSON.stringify(members));
+        lsOk = true;
+      } catch (_) {}
+      idbSet(members);
+      if (!lsOk) {
+        alert("Saved in backup storage, but browser localStorage is full. Export JSON backup to keep a file copy.");
+      }
+      return true;
+    }
+
     const getChildren = id => members.filter(m => m.parentId === id);
     const avatar = m => m.photo || (m.gender === "female"
       ? "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#fce7f3"/><circle cx="40" cy="30" r="14" fill="#be185d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#be185d"/></svg>`)
       : "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#dcfce7"/><circle cx="40" cy="30" r="14" fill="#15803d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#15803d"/></svg>`));
 
-    (function init(){
+    (async function init(){
+      const idbData = await idbGet();
+      if (idbData && idbData.length > members.length) {
+        members = idbData;
+        try { localStorage.setItem(DATA_KEY, JSON.stringify(members)); } catch (_) {}
+      } else {
+        saveMembersSafe();
+      }
       let p = 0;
       const t = setInterval(() => {
-        p += 10;
+        p += 12;
         document.getElementById("barFill").style.width = Math.min(100, p) + "%";
         document.getElementById("barPct").textContent = Math.min(100, p) + "%";
         if (p >= 100) {
@@ -441,7 +546,7 @@
     function applyRole() {
       const isAdmin = session && session.role === "admin";
       document.getElementById("rolePill").textContent = isAdmin ? "ADMIN MODE" : "VIEW ONLY";
-      document.getElementById("sessionInfo").textContent = `Signed in: ${session ? session.reg : "Guest"} (Saved)`;
+      document.getElementById("sessionInfo").textContent = `Signed in: ${session ? session.reg : "Guest"} • Auto-Saved`;
       document.getElementById("topAddBtn").classList.toggle("hidden", !isAdmin);
       document.getElementById("importBtn").classList.toggle("hidden", !isAdmin);
       document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin));
@@ -488,8 +593,12 @@
         <div class="node-card ${cls}">
           <img class="avatar" src="${avatar(m)}" alt="${m.name}" />
           <div class="node-name">${m.name}</div>
-          <div class="node-meta">${m.dob ? "Born: " + m.dob : ""}${m.dod ? " • Died: " + m.dod : ""}</div>
-          <div class="node-meta">Children: ${kids.length} (${boys}M, ${girls}F)</div>
+          <div class="info-boxes">
+            <div class="mini-box"><span class="mini-lbl">Lives In</span>${m.loc || "—"}</div>
+            <div class="mini-box"><span class="mini-lbl">Children</span>${kids.length} (${boys}M/${girls}F)</div>
+            <div class="mini-box"><span class="mini-lbl">Born</span>${m.dob || "—"}</div>
+            <div class="mini-box"><span class="mini-lbl">Status</span>${m.dod || m.status || "Alive"}</div>
+          </div>
           <div class="node-actions">
             <button class="btn btn-soft" onclick="openProfile('${m.id}')">View</button>
             ${kids.length ? `<button class="btn btn-outline" onclick="toggleNode('${m.id}')">${isOpen ? "Hide" : "Tree"}</button>` : ""}
@@ -511,7 +620,7 @@
       document.getElementById("stGen").textContent = roots.length ? Math.max(...roots.map(r => getDepth(r.id))) : 0;
 
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const match = m => !q || [m.name, m.wives, m.sisters, m.loc, m.job, m.notes, m.dob, m.dod].join(" ").toLowerCase().includes(q);
+      const match = m => !q || [m.name, m.wives, m.sisters, m.loc, m.job, m.phone, m.notes, m.dob, m.dod].join(" ").toLowerCase().includes(q);
 
       if (mode === "tree") {
         document.getElementById("treeZoom").innerHTML = q
@@ -529,12 +638,13 @@
       const isAdmin = session && session.role === "admin";
       return `
         <div class="dir-card">
-          <img class="avatar" style="margin:0;" src="${avatar(m)}" />
+          <img class="avatar" style="margin:0; width:56px; height:56px;" src="${avatar(m)}" />
           <div style="flex:1; min-width:0;">
-            <div style="font-weight:800; font-size:0.88rem; color:var(--green-dark);">${m.name}</div>
+            <div style="font-weight:800; font-size:0.92rem; color:var(--green-dark);">${m.name}</div>
+            <div style="font-size:0.74rem; color:var(--muted);">Lives in: <b>${m.loc || "—"}</b></div>
             <div style="font-size:0.73rem; color:var(--muted);">Parent: ${parent ? parent.name : "Root"} • Children: ${kids.length}</div>
-            <div style="font-size:0.72rem; color:var(--muted);">${m.dob || "—"} ${m.dod ? "→ " + m.dod : ""}</div>
-            <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:6px;">
+            <div style="font-size:0.72rem; color:var(--muted);">${m.dob || "—"} ${m.dod ? "→ " + m.dod : "• " + (m.status || "Alive")}</div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:7px;">
               <button class="btn btn-outline" onclick="openProfile('${m.id}')">View</button>
               ${isAdmin ? `<button class="btn btn-primary" onclick="openEditById('${m.id}')">Edit</button>` : ""}
               ${isAdmin ? `<button class="btn btn-danger" onclick="deleteById('${m.id}')">Del</button>` : ""}
@@ -558,18 +668,17 @@
       document.getElementById("pName").textContent = m.name;
       document.getElementById("pSub").textContent = `${m.gender === "female" ? "Female" : "Male"} • ${m.status || "Alive"}`;
       document.getElementById("pBody").innerHTML = `
-        <b>Parent:</b> ${parent ? parent.name : "Root Ancestor"}<br>
-        <b>Birthday / Birth Date:</b> ${m.dob || "—"}<br>
-        <b>Date of Passing (Wafat):</b> ${m.dod || (m.status === "Late (Marhoom)" ? "Recorded" : "Alive")}<br>
-        <b>Total Children:</b> ${kids.length} (Sons: ${boys}, Daughters: ${girls})<br>
-        <b>Children Names:</b> ${kidsList}<br>
-        <b>Wife / Wives:</b> ${m.wives || "—"}<br>
-        <b>Sisters:</b> ${m.sisters || "—"}<br>
-        <b>Village / City:</b> ${m.loc || "—"}<br>
-        <b>Occupation:</b> ${m.job || "—"}<br>
-        <b>Phone:</b> ${m.phone || "—"}<br>
-        <b>Life Story / Notes:</b> ${m.notes || "—"}
-        ${m.wifePhoto ? `<div style="margin-top:8px;"><b>Wife Photo:</b><br><img src="${m.wifePhoto}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;margin-top:4px;border:2px solid var(--gold);" /></div>` : ""}
+        <div class="detail-box"><small>Lives In</small>${m.loc || "—"}</div>
+        <div class="detail-box"><small>Parent / Father</small>${parent ? parent.name : "Root Ancestor"}</div>
+        <div class="detail-box"><small>Birthday</small>${m.dob || "—"}</div>
+        <div class="detail-box"><small>Date of Passing</small>${m.dod || (m.status === "Late (Marhoom)" ? "Recorded" : "Alive")}</div>
+        <div class="detail-box"><small>Occupation</small>${m.job || "—"}</div>
+        <div class="detail-box"><small>Phone</small>${m.phone || "—"}</div>
+        <div class="detail-box full"><small>Wife / Wives</small>${m.wives || "—"}</div>
+        <div class="detail-box full"><small>Sisters</small>${m.sisters || "—"}</div>
+        <div class="detail-box full"><small>Total Children (${kids.length}: ${boys} Sons, ${girls} Daughters)</small>${kidsList}</div>
+        <div class="detail-box full"><small>Life Story / Notes</small>${m.notes || "—"}</div>
+        ${m.wifePhoto ? `<div class="detail-box full" style="text-align:center;"><small>Wife Photo</small><img src="${m.wifePhoto}" style="width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-top:4px;" /></div>` : ""}
       `;
       applyRole();
       document.getElementById("profileModal").classList.add("open");
@@ -630,28 +739,46 @@
     function deleteById(id) {
       if (!id || !confirm("Permanently delete this member?")) return;
       members = members.filter(m => m.id !== id && m.parentId !== id);
-      saveMembers(); render();
+      saveMembersSafe(); render();
     }
 
-    function readFile(file) {
+    function readFile(file, maxSize = 320, quality = 0.72) {
       return new Promise(res => {
         if (!file) return res(null);
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.readAsDataURL(file);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            res(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => res(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = () => res(null);
+        reader.readAsDataURL(file);
       });
     }
 
     async function saveMember(e) {
       e.preventDefault();
+      if (!session || session.role !== "admin") {
+        alert("Please sign in with ADMIN-01 to add or edit members.");
+        return;
+      }
       const id = document.getElementById("fId").value;
       const old = members.find(m => m.id === id);
-      const photo = await readFile(document.getElementById("fPhoto").files[0]);
-      const wifePhoto = await readFile(document.getElementById("fWifePhoto").files[0]);
+      const photo = await readFile(document.getElementById("fPhoto").files[0], 320, 0.72);
+      const wifePhoto = await readFile(document.getElementById("fWifePhoto").files[0], 260, 0.68);
       const status = document.getElementById("fStatus").value;
 
       const rec = {
-        id: id || "m-" + Date.now(),
+        id: id || "m-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
         parentId: document.getElementById("fParent").value,
         name: document.getElementById("fName").value.trim(),
         gender: document.getElementById("fGender").value,
@@ -670,7 +797,11 @@
 
       members = id ? members.map(m => m.id === id ? rec : m) : [...members, rec];
       expanded.add(rec.parentId || rec.id);
-      saveMembers(); closeModal("formModal"); render();
+      expanded.add(rec.id);
+      saveMembersSafe();
+      closeModal("formModal");
+      render();
+      alert("Saved permanently: " + rec.name);
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -681,14 +812,16 @@
       const parent = members.find(p => p.id === m.parentId);
       const kids = getChildren(m.id);
       document.getElementById("printSheet").innerHTML = `
-        <h1 style="color:#0f3d28;border-bottom:2px solid #b88b2a;padding-bottom:6px;">HK Family Tree — Member Record</h1>
+        <h1 style="color:#0b3321;border-bottom:3px solid #c2922c;padding-bottom:6px;">HK Family Tree — Member Record</h1>
+        <img src="${avatar(m)}" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #c2922c;margin:10px 0;" />
         <p><b>Name:</b> ${m.name}</p>
+        <p><b>Lives in:</b> ${m.loc || "—"}</p>
         <p><b>Parent:</b> ${parent ? parent.name : "Root Ancestor"}</p>
         <p><b>Status:</b> ${m.status} | <b>Gender:</b> ${m.gender}</p>
         <p><b>Birthday:</b> ${m.dob || "—"} | <b>Date of Passing:</b> ${m.dod || "—"}</p>
         <p><b>Total Children:</b> ${kids.length} (${kids.map(k => k.name).join(", ") || "None"})</p>
         <p><b>Wives:</b> ${m.wives || "—"} | <b>Sisters:</b> ${m.sisters || "—"}</p>
-        <p><b>Location:</b> ${m.loc || "—"} | <b>Occupation:</b> ${m.job || "—"} | <b>Phone:</b> ${m.phone || "—"}</p>
+        <p><b>Occupation:</b> ${m.job || "—"} | <b>Phone:</b> ${m.phone || "—"}</p>
         <p><b>Notes:</b> ${m.notes || "—"}</p>
       `;
       window.print();
@@ -700,23 +833,23 @@
         const kids = getChildren(m.id);
         return `<tr>
           <td style="border:1px solid #ccc;padding:6px;">${m.name}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${m.loc || "—"}</td>
           <td style="border:1px solid #ccc;padding:6px;">${parent ? parent.name : "Root"}</td>
           <td style="border:1px solid #ccc;padding:6px;">${m.dob || "—"}</td>
           <td style="border:1px solid #ccc;padding:6px;">${m.dod || m.status}</td>
           <td style="border:1px solid #ccc;padding:6px;">${kids.length}</td>
-          <td style="border:1px solid #ccc;padding:6px;">${m.wives || "—"}</td>
         </tr>`;
       }).join("");
       document.getElementById("printSheet").innerHTML = `
-        <h1 style="color:#0f3d28;border-bottom:2px solid #b88b2a;padding-bottom:6px;">HK Family Tree — Complete Register</h1>
+        <h1 style="color:#0b3321;border-bottom:3px solid #c2922c;padding-bottom:6px;">HK Family Tree — Complete Register</h1>
         <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;">
           <thead><tr>
             <th style="border:1px solid #ccc;padding:6px;">Name</th>
+            <th style="border:1px solid #ccc;padding:6px;">Lives in</th>
             <th style="border:1px solid #ccc;padding:6px;">Parent</th>
             <th style="border:1px solid #ccc;padding:6px;">Birth</th>
             <th style="border:1px solid #ccc;padding:6px;">Death / Status</th>
             <th style="border:1px solid #ccc;padding:6px;">Children</th>
-            <th style="border:1px solid #ccc;padding:6px;">Wives</th>
           </tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -739,7 +872,7 @@
         try {
           const data = JSON.parse(r.result);
           if (!Array.isArray(data)) throw new Error();
-          members = data; saveMembers(); render();
+          members = data; saveMembersSafe(); render();
         } catch { alert("Invalid JSON file."); }
       };
       r.readAsText(f);
