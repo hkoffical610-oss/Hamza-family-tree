@@ -24,11 +24,10 @@
     html, body {
       width: 100%;
       overflow-x: hidden;
-      touch-action: manipulation;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
     }
     .hidden { display: none !important; }
 
@@ -54,7 +53,7 @@
     }
 
     .auth-wrap {
-      min-height: 100vh; display: grid; place-items: center; padding: 18px;
+      min-height: 100dvh; display: grid; place-items: center; padding: 18px;
       background: linear-gradient(180deg, #e3f1e9, var(--bg));
     }
     .auth-card {
@@ -78,24 +77,24 @@
       position: sticky; top: 0; z-index: 60;
       background: linear-gradient(135deg, var(--green-dark), var(--green));
       color: #fff; border-bottom: 3px solid var(--gold);
-      padding: 12px 14px; display: flex; flex-wrap: wrap;
+      padding: 10px 12px; display: flex; flex-wrap: wrap;
       align-items: center; justify-content: space-between; gap: 8px;
       box-shadow: 0 6px 18px rgba(9, 53, 34, 0.18);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
     .brand-mark {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 36px; height: 36px; border-radius: 11px;
       border: 1.5px solid #f0d58c; display: grid; place-items: center;
-      font-weight: 900; color: #f9e7b0; font-size: 1rem;
+      font-weight: 900; color: #f9e7b0; font-size: 0.95rem;
     }
     .role-pill {
-      background: var(--gold); color: #111; font-size: 0.7rem;
-      font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: var(--gold); color: #111; font-size: 0.68rem;
+      font-weight: 800; padding: 3px 9px; border-radius: 999px;
     }
 
     .btn {
-      border: none; border-radius: 10px; padding: 7px 11px;
-      font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      border: none; border-radius: 10px; padding: 6px 10px;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px;
     }
     .btn-primary { background: var(--green); color: #fff; }
@@ -106,35 +105,77 @@
     .btn-full { width: 100%; justify-content: center; padding: 12px; font-size: 0.94rem; }
 
     .stats-strip {
-      max-width: 1380px; margin: 10px auto 0; padding: 0 10px;
+      max-width: 1380px; margin: 8px auto 0; padding: 0 10px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
     }
     @media (max-width: 600px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
     .stat-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 8px 10px; text-align: center; border-top: 3px solid var(--gold);
-      box-shadow: 0 4px 10px rgba(9, 53, 34, 0.04);
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 6px 8px; text-align: center; border-top: 3px solid var(--gold);
     }
-    .stat-val { font-size: 1.2rem; font-weight: 900; color: var(--green-dark); }
-    .stat-lbl { font-size: 0.66rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-size: 1.05rem; font-weight: 900; color: var(--green-dark); }
+    .stat-lbl { font-size: 0.62rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
 
     .toolbar-wrap { max-width: 1380px; margin: 8px auto 0; padding: 0 10px; }
     .toolbar {
-      background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 9px 12px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
-      box-shadow: 0 4px 10px rgba(9, 53, 34, 0.04);
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 7px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
     }
     .search-box {
-      flex: 1; min-width: 190px; padding: 8px 11px; border-radius: 10px;
-      border: 1px solid var(--border); background: #f8fbf9; font-size: 0.85rem;
+      flex: 1; min-width: 160px; padding: 7px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: #f8fbf9; font-size: 0.84rem;
     }
+
+    /* Full-screen Tree Mode on mobile/desktop when Tree tab is active */
+    body.tree-fullscreen header,
+    body.tree-fullscreen .stats-strip,
+    body.tree-fullscreen .toolbar-wrap {
+      display: none;
+    }
+    body.tree-fullscreen .tree-shell {
+      position: fixed;
+      inset: 0;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      z-index: 70;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+    .tree-hud {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(9, 53, 34, 0.96);
+      color: #fff;
+      border-bottom: 2px solid var(--gold);
+      padding: 7px 9px;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    body.tree-fullscreen .tree-hud { display: flex; }
 
     .tree-shell { max-width: 1380px; margin: 10px auto 80px; padding: 0 10px; }
     .tree-stage {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 18px; overflow: auto; height: 78vh; min-height: 580px;
-      position: relative; box-shadow: var(--shadow);
-      touch-action: pan-x pan-y; padding: 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: auto;
+      flex: 1;
+      height: 78dvh;
+      min-height: 540px;
+      position: relative;
+      touch-action: none; /* Two-finger pinch zoom inside tree only */
+      padding: 20px;
+    }
+    body.tree-fullscreen .tree-stage {
+      border: none;
+      border-radius: 0;
+      height: auto;
+      min-height: 0;
     }
     .tree-canvas { display: inline-block; min-width: 100%; }
     .tree-zoom { transform-origin: top center; display: inline-flex; justify-content: center; min-width: 100%; }
@@ -195,7 +236,7 @@
 
     .modal-bg {
       position: fixed; inset: 0; background: rgba(7, 25, 17, 0.62);
-      display: none; align-items: center; justify-content: center; padding: 12px; z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 12px; z-index: 120;
     }
     .modal-bg.open { display: flex; }
     .modal {
@@ -252,7 +293,7 @@
       <div class="hk-crest" style="margin:0 auto 12px; background:var(--green-dark);">HK</div>
       <h2 style="color:var(--green-dark); margin-bottom:6px;">HK Family Tree</h2>
       <p style="color:var(--muted); font-size:0.85rem; margin-bottom:18px;">
-        Clean photo + name cards, sons/daughters counts on tap, two-way spouse &amp; cousin mother links without duplicates, and permanent IndexedDB save.
+        Full-screen mobile tree canvas with two-finger pinch zoom + button zoom, sons/daughters counts on tap, and permanent IndexedDB save.
       </p>
       <button class="btn btn-primary btn-full" onclick="showView('login')">Enter Lineage Portal</button>
     </div>
@@ -279,13 +320,13 @@
       <div class="brand">
         <div class="brand-mark">HK</div>
         <div>
-          <div style="font-weight:900; font-size:0.98rem;">HK FAMILY TREE</div>
-          <div id="sessionInfo" style="font-size:0.7rem; opacity:0.9;">Lineage of Khasta Gul Baba</div>
+          <div style="font-weight:900; font-size:0.95rem;">HK FAMILY TREE</div>
+          <div id="sessionInfo" style="font-size:0.68rem; opacity:0.9;">Lineage of Khasta Gul Baba</div>
         </div>
       </div>
       <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-        <span id="rolePill" class="role-pill">VIEW ONLY</span>
-        <button id="topAddBtn" class="btn btn-gold hidden" onclick="openForm('')">+ Add Member</button>
+        <span id="rolePill" class="role-pill">VIEW</span>
+        <button id="topAddBtn" class="btn btn-gold hidden" onclick="openForm('')">+ Add</button>
         <button class="btn btn-soft" onclick="exportTreePdf()">PDF</button>
         <button class="btn btn-soft" onclick="exportJson()">Backup</button>
         <label id="importBtn" class="btn btn-soft hidden" style="cursor:pointer;">
@@ -306,12 +347,12 @@
       <div class="toolbar">
         <button id="tabTree" class="btn btn-primary" onclick="setMode('tree')">Tree</button>
         <button id="tabDir" class="btn btn-outline" onclick="setMode('dir')">Directory</button>
-        <input id="searchInput" class="search-box" placeholder="Search name, residence, marriage, job..." oninput="render()" />
+        <input id="searchInput" class="search-box" placeholder="Search name, residence, marriage..." oninput="render()" />
         <button class="btn btn-soft" onclick="expandAll(true)">Expand</button>
         <button class="btn btn-soft" onclick="expandAll(false)">Collapse</button>
         <button class="btn btn-outline" onclick="zoomBy(-0.05)">-</button>
-        <input id="zoomSlider" type="range" min="1" max="100" value="100" oninput="setZoom(this.value / 100)" style="width:90px; accent-color:var(--green);" />
-        <span id="zoomLabel" style="font-size:0.76rem; font-weight:800; min-width:40px; text-align:center;">100%</span>
+        <input id="zoomSlider" type="range" min="1" max="100" value="100" oninput="setZoom(this.value / 100)" style="width:76px; accent-color:var(--green);" />
+        <span id="zoomLabel" style="font-size:0.74rem; font-weight:800; min-width:38px; text-align:center;">100%</span>
         <button class="btn btn-outline" onclick="zoomBy(0.05)">+</button>
         <button class="btn btn-soft" onclick="setZoom(0.01)">1%</button>
         <button class="btn btn-soft" onclick="resetZoom()">100%</button>
@@ -319,6 +360,16 @@
     </div>
 
     <div class="tree-shell">
+      <div class="tree-hud">
+        <button class="btn btn-outline" onclick="setMode('dir')">Directory</button>
+        <button id="hudAddBtn" class="btn btn-gold hidden" onclick="openForm('')">+ Add</button>
+        <button class="btn btn-soft" onclick="expandAll(true)">Expand</button>
+        <button class="btn btn-soft" onclick="zoomBy(-0.05)">-</button>
+        <span id="hudZoomLabel" style="font-size:0.74rem; font-weight:800; min-width:38px; text-align:center;">100%</span>
+        <button class="btn btn-soft" onclick="zoomBy(0.05)">+</button>
+        <button class="btn btn-soft" onclick="setZoom(0.01)">1%</button>
+        <button class="btn btn-soft" onclick="resetZoom()">100%</button>
+      </div>
       <div id="treeStage" class="tree-stage">
         <div id="treeCanvas" class="tree-canvas">
           <div id="treeZoom" class="tree-zoom"></div>
@@ -387,9 +438,9 @@
   <div id="printSheet"></div>
 
   <script>
-    const DATA_KEY = "hk_tree_permanent_v10";
-    const LEGACY_KEYS = ["hk_tree_permanent_v9", "hk_tree_permanent_v8", "hk_tree_permanent_v7", "hk_tree_permanent_v6", "hk_tree_permanent_v5", "hk_tree_permanent_v4", "hk_tree_permanent_v3"];
-    const LEGACY_DBS = ["hk_family_db_v9", "hk_family_db_v8", "hk_family_db_v7", "hk_family_db_v6", "hk_family_db"];
+    const DATA_KEY = "hk_tree_permanent_v11";
+    const LEGACY_KEYS = ["hk_tree_permanent_v10", "hk_tree_permanent_v9", "hk_tree_permanent_v8", "hk_tree_permanent_v7", "hk_tree_permanent_v6", "hk_tree_permanent_v5", "hk_tree_permanent_v4", "hk_tree_permanent_v3"];
+    const LEGACY_DBS = ["hk_family_db_v10", "hk_family_db_v9", "hk_family_db_v8", "hk_family_db_v7", "hk_family_db_v6", "hk_family_db"];
     const SESSION_KEY = "hk_tree_session_v1";
     const ACCOUNTS = [
       { reg: "ADMIN-01", pass: "1234", role: "admin" },
@@ -434,7 +485,7 @@
     function idbSet(list) {
       return new Promise(res => {
         if (!("indexedDB" in window)) return res(false);
-        const req = indexedDB.open("hk_family_db_v10", 1);
+        const req = indexedDB.open("hk_family_db_v11", 1);
         req.onupgradeneeded = () => req.result.createObjectStore("store");
         req.onsuccess = () => {
           const tx = req.result.transaction("store", "readwrite");
@@ -509,7 +560,7 @@
       : "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#dcfce7"/><circle cx="40" cy="30" r="14" fill="#15803d"/><path d="M16 74c3-15 13-23 24-23s21 8 24 23" fill="#15803d"/></svg>`));
 
     (async function init(){
-      for (const db of [...LEGACY_DBS, "hk_family_db_v10"]) {
+      for (const db of [...LEGACY_DBS, "hk_family_db_v11"]) {
         const data = await idbOpenAndGet(db);
         if (data && data.length) members = mergeLists(members, data);
       }
@@ -522,11 +573,49 @@
         document.getElementById("barPct").textContent = Math.min(100, p) + "%";
         if (p >= 100) {
           clearInterval(t);
-          if (session && session.role) { applyRole(); showView("app"); render(); }
+          if (session && session.role) { applyRole(); showView("app"); setMode("tree"); }
           else { showView("welcome"); }
         }
       }, 20);
+      setupPinchZoom();
     })();
+
+    /* Two-finger pinch-to-zoom strictly inside the tree stage */
+    function setupPinchZoom() {
+      const stage = document.getElementById("treeStage");
+      let startDist = 0;
+      let startZoom = 1;
+      let panStartX = 0, panStartY = 0, scrollStartL = 0, scrollStartT = 0;
+
+      const dist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+      stage.addEventListener("touchstart", e => {
+        if (e.touches.length === 2) {
+          startDist = dist(e.touches[0], e.touches[1]);
+          startZoom = zoom;
+        } else if (e.touches.length === 1) {
+          panStartX = e.touches[0].clientX;
+          panStartY = e.touches[0].clientY;
+          scrollStartL = stage.scrollLeft;
+          scrollStartT = stage.scrollTop;
+        }
+      }, { passive: true });
+
+      stage.addEventListener("touchmove", e => {
+        if (e.touches.length === 2 && startDist > 0) {
+          e.preventDefault();
+          const curDist = dist(e.touches[0], e.touches[1]);
+          setZoom(startZoom * (curDist / startDist));
+        } else if (e.touches.length === 1) {
+          stage.scrollLeft = scrollStartL - (e.touches[0].clientX - panStartX);
+          stage.scrollTop = scrollStartT - (e.touches[0].clientY - panStartY);
+        }
+      }, { passive: false });
+
+      stage.addEventListener("touchend", e => {
+        if (e.touches.length < 2) startDist = 0;
+      }, { passive: true });
+    }
 
     function showView(id) {
       ["splash", "welcome", "login", "app"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
@@ -545,22 +634,27 @@
       }
       session = { reg: acc.reg, role: acc.role };
       localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      applyRole(); showView("app"); render();
+      applyRole(); showView("app"); setMode("tree");
     }
 
-    function logout() { session = null; localStorage.removeItem(SESSION_KEY); showView("login"); }
+    function logout() {
+      document.body.classList.remove("tree-fullscreen");
+      session = null; localStorage.removeItem(SESSION_KEY); showView("login");
+    }
 
     function applyRole() {
       const isAdmin = session && session.role === "admin";
       document.getElementById("rolePill").textContent = isAdmin ? "ADMIN" : "VIEW";
       document.getElementById("sessionInfo").textContent = `${session ? session.reg : "Guest"} • Saved`;
       document.getElementById("topAddBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("hudAddBtn").classList.toggle("hidden", !isAdmin);
       document.getElementById("importBtn").classList.toggle("hidden", !isAdmin);
       document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin));
     }
 
     function setMode(m) {
       mode = m;
+      document.body.classList.toggle("tree-fullscreen", m === "tree");
       document.getElementById("treeStage").classList.toggle("hidden", m !== "tree");
       document.getElementById("dirStage").classList.toggle("hidden", m !== "dir");
       document.getElementById("tabTree").className = "btn " + (m === "tree" ? "btn-primary" : "btn-outline");
@@ -578,8 +672,9 @@
       const c = document.getElementById("treeCanvas");
       z.style.transform = `scale(${scale})`;
       const rect = z.getBoundingClientRect();
-      c.style.height = Math.max(520, Math.ceil(rect.height + 24)) + "px";
+      c.style.height = Math.max(480, Math.ceil(rect.height + 24)) + "px";
       document.getElementById("zoomLabel").textContent = pct + "%";
+      document.getElementById("hudZoomLabel").textContent = pct + "%";
       const s = document.getElementById("zoomSlider");
       if (s) s.value = pct;
     }
