@@ -6,7 +6,7 @@
   <title>HK Family Tree — Hamza Khan Lineage Portal</title>
   <style>
     :root {
-      --bg: #f3f7f4;
+      --bg: #f4f7f5;
       --surface: #ffffff;
       --green-dark: #093522;
       --green: #0f7648;
@@ -139,91 +139,85 @@
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;
     }
 
-    /* Framed Full-Screen Tree Page with Tall Double Connectors */
+    /* Clean Background + Double Tall Brackets Tree Page */
     .tree-page {
       position: fixed; inset: 0; z-index: 80;
-      background: #e6efe9; display: flex; flex-direction: column;
-      padding: 8px; gap: 8px;
+      background: var(--surface); display: flex; flex-direction: column;
     }
     .tree-hud {
       flex-shrink: 0;
       background: rgba(9, 53, 34, 0.98); color: #fff;
-      border: 2px solid var(--gold); border-radius: 14px;
+      border-bottom: 3px solid var(--gold);
       padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
     }
-    .tree-frame {
-      flex: 1; display: flex; flex-direction: column; min-height: 0;
-      border: 4px double var(--gold);
-      border-radius: 22px;
-      box-shadow: inset 0 0 0 2px var(--green-dark), 0 14px 32px rgba(9, 53, 34, 0.18);
-      overflow: hidden;
-      background:
-        linear-gradient(to right, rgba(15, 118, 72, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 118, 72, 0.05) 1px, transparent 1px),
-        radial-gradient(circle at top, #ffffff, #edf5ef);
-      background-size: 32px 32px;
-    }
     .tree-stage {
-      overflow: auto; flex: 1; position: relative; touch-action: none; padding: 46px 34px 140px;
+      background: var(--surface);
+      overflow: auto; flex: 1; position: relative; touch-action: none; padding: 48px 36px 140px;
     }
     .tree-canvas { display: inline-block; min-width: 100%; }
     .tree-zoom { transform-origin: top center; display: inline-flex; justify-content: center; min-width: 100%; }
 
     .tree, .tree ul {
       display: flex; justify-content: center; list-style: none;
-      padding-top: 92px; position: relative;
+      padding-top: 118px; position: relative;
     }
     .tree li {
       display: flex; flex-direction: column; align-items: center;
-      padding: 92px 26px 0; position: relative;
+      padding: 118px 28px 0; position: relative;
     }
+    /* Double-line brackets from parent to children */
     .tree li::before, .tree li::after {
       content: ""; position: absolute; top: 0; right: 50%;
-      width: 50%; height: 92px;
-      border-top: 6px double var(--branch-color, var(--gold));
+      width: 50%; height: 118px;
+      border-top: 3px solid var(--branch-color, var(--green));
+      box-shadow: inset 0 6px 0 -3px var(--gold);
     }
     .tree li::after {
       right: auto; left: 50%;
-      border-left: 6px double var(--branch-color, var(--gold));
+      border-left: 3px solid var(--branch-color, var(--green));
+      box-shadow: inset 6px 0 0 -3px var(--gold);
     }
     .tree li:only-child::before, .tree li:only-child::after { display: none; }
     .tree li:only-child { padding-top: 0; }
-    .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+    .tree li:first-child::before, .tree li:last-child::after { border: 0 none; box-shadow: none; }
     .tree li:last-child::before {
-      border-right: 6px double var(--branch-color, var(--gold));
-      border-radius: 0 22px 0 0;
+      border-right: 3px solid var(--branch-color, var(--green));
+      border-radius: 0 24px 0 0;
+      box-shadow: inset -6px 0 0 -3px var(--gold);
     }
     .tree li:first-child::after {
-      border-radius: 22px 0 0 0;
+      border-radius: 24px 0 0 0;
+      box-shadow: inset 6px 0 0 -3px var(--gold);
     }
     .tree ul::before {
       content: ""; position: absolute; top: 0; left: 50%;
-      border-left: 6px double var(--branch-color, var(--gold));
-      width: 0; height: 92px;
+      border-left: 3px solid var(--branch-color, var(--green));
+      box-shadow: 6px 0 0 -3px var(--gold);
+      width: 0; height: 118px;
     }
 
     .node-card {
-      width: 216px;
-      background: var(--branch-bg, #ffffff);
-      border: 3px solid var(--branch-color, var(--gold));
-      outline: 2px solid rgba(198, 149, 43, 0.45);
-      outline-offset: -7px;
-      border-top: 8px solid var(--branch-color, var(--gold));
+      width: 220px;
+      background: linear-gradient(180deg, #ffffff, var(--branch-bg, #f6fbf8));
+      border: 2.5px solid var(--branch-color, var(--green));
+      border-top: 8px solid var(--branch-color, var(--green));
       border-radius: 24px; padding: 18px 13px; text-align: center;
-      box-shadow: 0 14px 28px rgba(9, 53, 34, 0.18); cursor: pointer;
+      box-shadow: 0 12px 26px rgba(9, 53, 34, 0.14), 0 0 0 4px rgba(198, 149, 43, 0.18);
+      cursor: pointer;
     }
     .node-card.root {
-      width: 248px;
+      width: 252px;
       background: linear-gradient(180deg, var(--green-dark), var(--green));
-      color: #fff; border-color: #f0d58c; outline-color: rgba(240, 213, 140, 0.65);
+      color: #fff; border-color: #f0d58c;
+      box-shadow: 0 14px 30px rgba(9, 53, 34, 0.28), 0 0 0 4px rgba(240, 213, 140, 0.35);
     }
     .avatar {
-      width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
-      border: 4px solid var(--branch-color, var(--gold));
+      width: 90px; height: 90px; border-radius: 50%; object-fit: cover;
+      border: 3.5px solid var(--branch-color, var(--gold));
       box-shadow: 0 0 0 3px #ffffff, 0 6px 14px rgba(0, 0, 0, 0.16);
       margin: 0 auto 10px; display: block; background: #fff;
     }
-    .node-name { font-size: 1.12rem; font-weight: 900; line-height: 1.25; }
+    .node-name { font-size: 1.14rem; font-weight: 900; line-height: 1.25; }
     .node-meta { font-size: 0.78rem; opacity: 0.92; margin-top: 4px; font-weight: 800; }
     .node-actions { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 10px; }
     .node-actions .btn { padding: 4px 7px; font-size: 0.68rem; border-radius: 8px; }
@@ -382,7 +376,7 @@
           <button class="btn btn-soft" onclick="exportJson()">Backup</button>
         </div>
         <div id="setImportRow" class="settings-row hidden">
-          <div><b>Restore JSON</b><div style="font-size:0.74rem;color:var(--muted);">Merge backup into v19</div></div>
+          <div><b>Restore JSON</b><div style="font-size:0.74rem;color:var(--muted);">Merge backup into v20</div></div>
           <label class="btn btn-primary" style="cursor:pointer;">
             Restore <input type="file" accept=".json" hidden onchange="importJson(event)" />
           </label>
@@ -401,17 +395,15 @@
       <span id="treeTitle" style="font-weight:900; font-size:0.84rem; color:#f9e7b0; padding:0 4px;">Tree</span>
       <button id="hudAddBtn" class="btn btn-gold hidden" onclick="openForm(activeBranchRoot)">+ Add</button>
       <button class="btn btn-outline" style="background:#fff;" onclick="savePictureHd()">Picture HD</button>
-      <button class="btn btn-soft" onclick="fitTreeToScreen()">Fit Screen</button>
+      <button class="btn btn-soft" onclick="fitTreeToScreen()">Overview</button>
       <button class="btn btn-soft" onclick="zoomBy(-0.08)">-</button>
-      <span id="hudZoomLabel" style="font-size:0.74rem; font-weight:800; min-width:42px; text-align:center;">100%</span>
+      <span id="hudZoomLabel" style="font-size:0.74rem; font-weight:800; min-width:40px; text-align:center;">100%</span>
       <button class="btn btn-soft" onclick="zoomBy(0.08)">+</button>
       <button class="btn btn-soft" onclick="resetZoom()">100%</button>
     </div>
-    <div class="tree-frame">
-      <div id="treeStage" class="tree-stage">
-        <div id="treeCanvas" class="tree-canvas">
-          <div id="treeZoom" class="tree-zoom"></div>
-        </div>
+    <div id="treeStage" class="tree-stage">
+      <div id="treeCanvas" class="tree-canvas">
+        <div id="treeZoom" class="tree-zoom"></div>
       </div>
     </div>
   </div>
@@ -476,9 +468,9 @@
   <div id="printSheet"></div>
 
   <script>
-    const DATA_KEY = "hk_tree_permanent_v19";
-    const LEGACY_KEYS = ["hk_tree_permanent_v18", "hk_tree_permanent_v17", "hk_tree_permanent_v16", "hk_tree_permanent_v15", "hk_tree_permanent_v14", "hk_tree_permanent_v13", "hk_tree_permanent_v12", "hk_tree_permanent_v11", "hk_tree_permanent_v10", "hk_tree_permanent_v9", "hk_tree_permanent_v8", "hk_tree_permanent_v7", "hk_tree_permanent_v6", "hk_tree_permanent_v5", "hk_tree_permanent_v4", "hk_tree_permanent_v3"];
-    const LEGACY_DBS = ["hk_family_db_v18", "hk_family_db_v17", "hk_family_db_v16", "hk_family_db_v15", "hk_family_db_v14", "hk_family_db_v13", "hk_family_db_v12", "hk_family_db_v11", "hk_family_db_v10", "hk_family_db_v9", "hk_family_db_v8", "hk_family_db_v7", "hk_family_db_v6", "hk_family_db"];
+    const DATA_KEY = "hk_tree_permanent_v20";
+    const LEGACY_KEYS = ["hk_tree_permanent_v19", "hk_tree_permanent_v18", "hk_tree_permanent_v17", "hk_tree_permanent_v16", "hk_tree_permanent_v15", "hk_tree_permanent_v14", "hk_tree_permanent_v13", "hk_tree_permanent_v12", "hk_tree_permanent_v11", "hk_tree_permanent_v10", "hk_tree_permanent_v9", "hk_tree_permanent_v8", "hk_tree_permanent_v7", "hk_tree_permanent_v6", "hk_tree_permanent_v5", "hk_tree_permanent_v4", "hk_tree_permanent_v3"];
+    const LEGACY_DBS = ["hk_family_db_v19", "hk_family_db_v18", "hk_family_db_v17", "hk_family_db_v16", "hk_family_db_v15", "hk_family_db_v14", "hk_family_db_v13", "hk_family_db_v12", "hk_family_db_v11", "hk_family_db_v10", "hk_family_db_v9", "hk_family_db_v8", "hk_family_db_v7", "hk_family_db_v6", "hk_family_db"];
     const SESSION_KEY = "hk_tree_session_v1";
     const ACCOUNTS = [
       { reg: "HK-ADMIN-2026", pass: "9090", role: "admin" },
@@ -488,10 +480,10 @@
 
     const BRANCH_BOXES = [
       { id: "m-gul", title: "شجرہ محمد گل (Muhammad Gul)", color: "#0f7648", bg: "#eefaf3" },
-      { id: "i-gul", title: "شجرہ اسلام گل (Islam Gul)", color: "#1d4ed8", bg: "#eff6ff" },
-      { id: "a-gul", title: "شجرہ استاب گل (Astab Gul)", color: "#b45309", bg: "#fffbeb" },
-      { id: "b-gul", title: "شجرہ بادشاہ گل (Badshah Gul)", color: "#7e22ce", bg: "#faf5ff" },
-      { id: "sisters", title: "شجرہ بہنیں / خواتین (Sisters)", color: "#be123c", bg: "#fff1f2" }
+      { id: "i-gul", title: "شجرہ اسلام گل (Islam Gul)", color: "#1e3a8a", bg: "#eff6ff" },
+      { id: "a-gul", title: "شجرہ استاب گل (Astab Gul)", color: "#92400e", bg: "#fffbeb" },
+      { id: "b-gul", title: "شجرہ بادشاہ گل (Badshah Gul)", color: "#581c87", bg: "#faf5ff" },
+      { id: "sisters", title: "شجرہ بہنیں / خواتین (Sisters)", color: "#881337", bg: "#fff1f2" }
     ];
 
     const SEED = [
@@ -533,7 +525,7 @@
     function idbSet(list) {
       return new Promise(res => {
         if (!("indexedDB" in window)) return res(false);
-        const req = indexedDB.open("hk_family_db_v19", 1);
+        const req = indexedDB.open("hk_family_db_v20", 1);
         req.onupgradeneeded = () => req.result.createObjectStore("store");
         req.onsuccess = () => {
           const tx = req.result.transaction("store", "readwrite");
@@ -576,7 +568,7 @@
     let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
     let activeBranch = "all";
     let activeBranchRoot = "";
-    let zoom = 0.85;
+    let zoom = 1;
     let expanded = new Set();
     let selectedId = null;
 
@@ -609,7 +601,7 @@
       : "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" fill="#dcfce7"/><circle cx="48" cy="36" r="17" fill="#15803d"/><path d="M18 88c4-18 15-28 30-28s26 10 30 28" fill="#15803d"/></svg>`));
 
     (async function init(){
-      for (const db of [...LEGACY_DBS, "hk_family_db_v19"]) {
+      for (const db of [...LEGACY_DBS, "hk_family_db_v20"]) {
         const data = await idbOpenAndGet(db);
         if (data && data.length) members = mergeLists(members, data);
       }
@@ -631,13 +623,13 @@
       if (id === "mainPage") renderHub();
       if (id === "treePage") {
         renderTree();
-        requestAnimationFrame(fitTreeToScreen);
+        requestAnimationFrame(applyZoom);
       }
     }
 
     function setupPinchZoom() {
       const stage = document.getElementById("treeStage");
-      let startDist = 0, startZoom = 0.85, panX = 0, panY = 0, startL = 0, startT = 0;
+      let startDist = 0, startZoom = 1, panX = 0, panY = 0, startL = 0, startT = 0;
       const dist = (a, b) => Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
 
       stage.addEventListener("touchstart", e => {
@@ -770,8 +762,8 @@
       openPage("treePage");
     }
 
-    function setZoom(val) { zoom = Math.min(1.25, Math.max(0.25, +Number(val).toFixed(2))); applyZoom(); }
-    function zoomBy(d) { setZoom(zoom + d); }
+    function setZoom(val) { zoom = Math.min(1, Math.max(0.01, +Number(val).toFixed(2))); applyZoom(); }
+    function zoomBy(d) { setZoom(zoom + (zoom <= 0.12 ? (d < 0 ? -0.02 : 0.04) : d)); }
     function resetZoom() { setZoom(1); }
 
     function fitTreeToScreen() {
@@ -780,33 +772,34 @@
       z.style.transform = "scale(1)";
       const naturalW = z.scrollWidth || 800;
       const availW = Math.max(320, stage.clientWidth - 40);
-      const best = Math.min(1, Math.max(0.28, availW / naturalW));
+      const best = Math.min(1, Math.max(0.05, availW / naturalW));
       setZoom(best);
       stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
       stage.scrollTop = 0;
     }
 
     function applyZoom() {
-      const pct = Math.round(zoom * 100);
+      const pct = Math.max(1, Math.min(100, Math.round(zoom * 100)));
+      const scale = pct / 100;
       const z = document.getElementById("treeZoom");
       const c = document.getElementById("treeCanvas");
-      z.style.transform = `scale(${zoom})`;
+      z.style.transform = `scale(${scale})`;
       const rect = z.getBoundingClientRect();
       c.style.height = Math.max(580, Math.ceil(rect.height + 120)) + "px";
       document.getElementById("hudZoomLabel").textContent = pct + "%";
     }
 
-    function toggleNode(id) { expanded.has(id) ? expanded.delete(id) : expanded.add(id); renderTree(); fitTreeToScreen(); }
+    function toggleNode(id) { expanded.has(id) ? expanded.delete(id) : expanded.add(id); renderTree(); }
 
     function getBranchPalette(m, branchIdx = 0) {
       const meta = BRANCH_BOXES.find(b => b.id === m.id || b.id === m.parentId);
       if (meta) return { color: meta.color, bg: meta.bg };
       const palette = [
         { color: "#0f7648", bg: "#eefaf3" },
-        { color: "#1d4ed8", bg: "#eff6ff" },
-        { color: "#b45309", bg: "#fffbeb" },
-        { color: "#7e22ce", bg: "#faf5ff" },
-        { color: "#be123c", bg: "#fff1f2" }
+        { color: "#1e3a8a", bg: "#eff6ff" },
+        { color: "#92400e", bg: "#fffbeb" },
+        { color: "#581c87", bg: "#faf5ff" },
+        { color: "#881337", bg: "#fff1f2" }
       ];
       return palette[branchIdx % palette.length];
     }
@@ -850,7 +843,7 @@
       const w = Math.max(960, Math.ceil(rect.width * 1.6));
       const h = Math.max(640, Math.ceil(rect.height * 1.6));
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
-        <rect width="100%" height="100%" fill="#f3f7f4"/>
+        <rect width="100%" height="100%" fill="#ffffff"/>
         <foreignObject width="100%" height="100%">
           <div xmlns="http://www.w3.org/1999/xhtml" style="transform:scale(1.6);transform-origin:top left;">${el.innerHTML}</div>
         </foreignObject>
@@ -860,7 +853,7 @@
         const canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#f3f7f4"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0);
         const a = document.createElement("a");
         a.href = canvas.toDataURL("image/png");
@@ -1054,7 +1047,7 @@
       await saveMembersSafe();
       closeFormScreen();
       renderHub();
-      if (!document.getElementById("treePage").classList.contains("hidden")) { renderTree(); fitTreeToScreen(); }
+      if (!document.getElementById("treePage").classList.contains("hidden")) renderTree();
       showToast("Saved & Synced: " + rec.name);
     }
 
@@ -1108,7 +1101,7 @@
     function exportJson() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(members, null, 2)], { type: "application/json" }));
-      a.download = "hk-family-tree-backup-v19.json";
+      a.download = "hk-family-tree-backup-v20.json";
       a.click();
     }
 
